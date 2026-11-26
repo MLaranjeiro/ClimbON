@@ -36,7 +36,7 @@ export function AppUserMenu() {
         className="flex items-center gap-2 rounded-full px-2 py-1.5 text-sm text-gray-300 hover:bg-white/10 hover:text-white"
       >
         <Avatar src={profile?.avatar_url} name={profile?.username} size={22} />
-        <span>{profile?.username ?? 'Account'}</span>
+        <span className="sr-only md:not-sr-only">{profile?.username ?? 'Account'}</span>
       </button>
 
       {open && (

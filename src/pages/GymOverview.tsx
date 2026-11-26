@@ -211,7 +211,7 @@ export function GymOverview() {
   return (
     <div className="max-w-[1400px] mx-auto space-y-6">
       <div className="flex items-center gap-6 flex-wrap pb-6 border-b border-gray-200">
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-4 min-w-0">
           <div className="w-14 h-14 rounded-lg overflow-hidden bg-brand-100 flex items-center justify-center shrink-0">
             {gym.logo_url ? (
               <img src={gym.logo_url} alt="" className="w-full h-full object-cover" />
@@ -219,7 +219,7 @@ export function GymOverview() {
               <span className="text-2xl font-bold text-brand-700">{gym.gym_name.charAt(0).toUpperCase()}</span>
             )}
           </div>
-          <div>
+          <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{gym.gym_name}</h1>
             {gym.location_address && <p className="text-gray-500 mt-0.5 text-sm">{gym.location_address}</p>}
           </div>
@@ -242,7 +242,7 @@ export function GymOverview() {
           </div>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0">
+        <div className="flex items-center gap-4 flex-wrap">
           {gradeMix.length > 0 && (
             <button
               type="button"
