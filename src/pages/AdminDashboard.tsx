@@ -14,13 +14,14 @@ import {
 import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Avatar } from '../components/Avatar';
 import { ErrorAlert } from '../components/ErrorAlert';
+import { RouteMapPlacer } from '../components/RouteMapPlacer';
 import { useAuth } from '../context/auth';
 import { getErrorMessage, logError } from '../lib/errors';
 import { compareGrades, GRADE_ORDER, getGradeBadgeClasses } from '../lib/grades';
 import { isGymAdmin } from '../lib/permissions';
 import { ROUTE_STYLES } from '../lib/routeStyles';
 import { supabase } from '../lib/supabase';
-import type { GymRole, RouteGrade, RouteStatus } from '../types';
+import type { Gym, GymRole, RouteGrade, RouteStatus } from '../types';
 
 interface RouteRow {
   id: number;
@@ -74,7 +75,7 @@ const EMPTY_FORM: RouteFormState = {
   styles: [],
 };
 
-type Tab = 'routes' | 'team';
+type Tab = 'routes' | 'map' | 'team';
 type SortColumn = 'section' | 'grade' | 'status';
 
 export function AdminDashboard() {
@@ -102,6 +103,17 @@ export function AdminDashboard() {
   const [tab, setTab] = useState<Tab>('routes');
   const canManageTeam = isPlatformAdmin || isGymAdmin(gymMemberships, effectiveGymId);
   const effectiveTab: Tab = tab === 'team' && !canManageTeam ? 'routes' : tab;
+
+  // Same key and shape as the gym editor's query, so both share the cached gym.
+  const { data: managedGym, isLoading: managedGymLoading } = useQuery({
+    queryKey: ['gym', effectiveGymId],
+    enabled: effectiveGymId != null,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('gyms').select('*').eq('id', effectiveGymId as number).single();
+      if (error) throw error;
+      return data as Gym;
+    },
+  });
 
   const { data: routes, isLoading: routesLoading } = useQuery({
     queryKey: ['admin-routes', effectiveGymId],
@@ -416,18 +428,28 @@ export function AdminDashboard() {
         </div>
       </div>
 
-      {canManageTeam && (
-        <div className="flex items-center gap-1 border-b border-gray-200">
-          <button
-            type="button"
-            onClick={() => setTab('routes')}
-            aria-pressed={effectiveTab === 'routes'}
-            className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
-              effectiveTab === 'routes' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-500 hover:text-gray-900'
-            }`}
-          >
-            Routes
-          </button>
+      <div className="flex items-center gap-1 border-b border-gray-200">
+        <button
+          type="button"
+          onClick={() => setTab('routes')}
+          aria-pressed={effectiveTab === 'routes'}
+          className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
+            effectiveTab === 'routes' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-500 hover:text-gray-900'
+          }`}
+        >
+          Routes
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('map')}
+          aria-pressed={effectiveTab === 'map'}
+          className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
+            effectiveTab === 'map' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-500 hover:text-gray-900'
+          }`}
+        >
+          Map
+        </button>
+        {canManageTeam && (
           <button
             type="button"
             onClick={() => setTab('team')}
@@ -438,8 +460,8 @@ export function AdminDashboard() {
           >
             Team
           </button>
-        </div>
-      )}
+        )}
+      </div>
 
       {effectiveTab === 'routes' && (
         <section className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
@@ -584,6 +606,20 @@ export function AdminDashboard() {
           )}
         </section>
       )}
+
+      {effectiveTab === 'map' &&
+        (managedGymLoading ? (
+          <p className="text-gray-500 text-sm">Loading…</p>
+        ) : managedGym?.map_image_url && effectiveGymId != null ? (
+          <RouteMapPlacer gymId={effectiveGymId} mapImageUrl={managedGym.map_image_url} />
+        ) : (
+          <section className="card-light">
+            <p className="text-sm text-gray-500">
+              This gym has no map image yet. A platform admin can upload one in Manage Gyms, then routes can be
+              placed here.
+            </p>
+          </section>
+        ))}
 
       {effectiveTab === 'team' && canManageTeam && (
         <section className="card-light">
