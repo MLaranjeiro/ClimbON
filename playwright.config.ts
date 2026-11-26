@@ -14,8 +14,26 @@ export default defineConfig({
   use: {
     baseURL,
     trace: 'on',
+    // Fail a stuck click or fill after 15s instead of waiting for the whole test timeout
+    actionTimeout: 15_000,
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    // Device-size projects for the responsive suite (N4.2). Phones and tablets are
+    // emulated in Chromium (viewport, touch, device pixel ratio, user agent), so no
+    // extra browsers need installing. Only responsive.spec.ts runs under them.
+    {
+      name: 'tablet-ipad',
+      testMatch: /responsive\.spec\.ts/,
+      use: { ...devices['iPad (gen 7)'], browserName: 'chromium' },
+    },
+    { name: 'mobile-pixel-7', testMatch: /responsive\.spec\.ts/, use: { ...devices['Pixel 7'] } },
+    {
+      name: 'mobile-iphone-se',
+      testMatch: /responsive\.spec\.ts/,
+      use: { ...devices['iPhone SE'], browserName: 'chromium' },
+    },
+  ],
   webServer: process.env.BASE_URL
     ? undefined
     : {
