@@ -296,6 +296,7 @@ export function AccountSettings() {
                     <form onSubmit={saveField} className="flex flex-wrap items-center gap-3 max-w-sm">
                       <input
                         className="input-field-light"
+                        aria-label="Name"
                         value={fieldValue}
                         onChange={(e) => setFieldValue(e.target.value)}
                         autoFocus
@@ -335,6 +336,7 @@ export function AccountSettings() {
                     <form onSubmit={saveField} className="max-w-sm space-y-2">
                       <textarea
                         className="input-field-light min-h-24"
+                        aria-label="Profile bio"
                         value={fieldValue}
                         onChange={(e) => setFieldValue(e.target.value)}
                         autoFocus
