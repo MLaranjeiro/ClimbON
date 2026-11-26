@@ -40,6 +40,7 @@ test.describe('Route browsing, search and filters (F4, F7)', () => {
   test('F4.1: list view shows active routes and opens the route detail', async ({ page }) => {
     await openFirstGym(page);
     await page.getByRole('button', { name: 'List', exact: true }).click();
+    await expect(climbRows(page).first()).toBeVisible();
     test.skip((await climbRows(page).count()) === 0, 'Gym has no active routes');
 
     await climbRows(page).first().click();
@@ -94,14 +95,17 @@ test.describe('Route browsing, search and filters (F4, F7)', () => {
   test('F7.2.3: routes sort by number of logged sends', async ({ page }) => {
     await openFirstGym(page);
     await page.getByRole('button', { name: 'List', exact: true }).click();
+    await expect(climbRows(page).first()).toBeVisible();
     test.skip((await climbRows(page).count()) < 2, 'Need at least two routes to check ordering');
 
     await page.getByLabel('Sort by').selectOption('sends');
     await page.getByRole('button', { name: /Sort direction/ }).click();
     await expect(page.getByText('Loading stats…')).toBeHidden();
 
+    // innerText keeps the line break between "Avg. difficulty 3.9" and "7 sends";
+    // textContent would run them together as "3.97 sends".
     const sends = await climbRows(page).evaluateAll((rows) =>
-      rows.map((r) => Number(/(\d+) sends?/.exec(r.textContent ?? '')?.[1] ?? 0)),
+      rows.map((r) => Number(/(?:^|\s)(\d+) sends?/.exec((r as HTMLElement).innerText)?.[1] ?? 0)),
     );
     expect(sends).toEqual([...sends].sort((a, b) => b - a));
   });

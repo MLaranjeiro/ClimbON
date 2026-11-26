@@ -24,7 +24,8 @@ export async function login(page: Page, account: { email: string; password: stri
   await page.getByPlaceholder('Email').fill(account.email);
   await page.getByPlaceholder('Password').fill(account.password);
   await page.getByRole('button', { name: 'Login' }).click();
-  await expect(page).toHaveURL('/');
+  // Sign-in can take a few seconds when several test workers log in at once
+  await expect(page).toHaveURL('/', { timeout: 15_000 });
 }
 
 let gymWithRoutesPath: string | null = null;
