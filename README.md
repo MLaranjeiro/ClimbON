@@ -71,13 +71,31 @@ TEST_PASSWORD=...
 # route setter suites fall back to TEST_EMAIL (which then needs a gym role).
 TEST_SETTER_EMAIL=setter-account@example.com
 TEST_SETTER_PASSWORD=...
+# Optional: an account with a gym_admin role, for the team management tests (F3.5).
+# Those tests are skipped without it.
+TEST_ADMIN_EMAIL=admin-account@example.com
+TEST_ADMIN_PASSWORD=...
+# Optional: the account the gym admin tests give a role to and then revoke. It must
+# have no role at the admin's gym.
+TEST_TEAM_TARGET_EMAIL=another-account@example.com
+```
+
+The Playwright config also runs `responsive.spec.ts` on tablet and phone sizes
+(iPad, Pixel 7, iPhone SE, emulated in Chromium). It saves a full-page screenshot of
+every page per device to `report-screenshots/responsive/`. `performance.spec.ts`
+times full page loads against a 3-second budget and writes the results to
+`report-screenshots/performance.json`. Run it against the deployment for real
+numbers:
+
+```bash
+BASE_URL=https://climbon-five.vercel.app npx playwright test performance --project=chromium
 ```
 
 To run the Playwright suite against a deployment instead of the local dev server,
 set `BASE_URL` (this also enables the security-header checks):
 
 ```bash
-BASE_URL=https://your-deployment.vercel.app npm run test:e2e
+BASE_URL=https://climbon-five.vercel.app npm run test:e2e
 ```
 
 ## Deployment
