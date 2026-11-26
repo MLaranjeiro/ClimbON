@@ -485,7 +485,13 @@ export function Dashboard() {
               <div className="w-11 h-11 rounded-full bg-brand-50 flex items-center justify-center shrink-0">
                 <Sparkles className="w-5 h-5 text-brand-600" />
               </div>
-              <p className="text-gray-500 text-sm">Route recommendations are coming soon.</p>
+              <div>
+                <p className="text-sm font-medium text-gray-700">Planned for post-capstone development</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  ClimbON will continue as a personal project. Recommendations will suggest routes near your
+                  current grade that you haven't climbed yet.
+                </p>
+              </div>
             </div>
           </section>
         </div>
