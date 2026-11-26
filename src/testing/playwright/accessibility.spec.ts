@@ -148,4 +148,25 @@ test.describe('Accessibility — route setter admin', () => {
     await expect(page.getByRole('dialog', { name: 'Add New Route' })).toBeVisible();
     await expectNoViolations(page);
   });
+
+  test('map placement tab', async ({ page }) => {
+    await openAdmin(page);
+    await page.getByRole('button', { name: 'Map', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Place routes on the map' })).toBeVisible();
+    await expect(page.getByText('Loading…')).toHaveCount(0);
+    await expectNoViolations(page);
+  });
+});
+
+test.describe('Accessibility — account settings', () => {
+  test('profile page and inline bio editor', async ({ page }) => {
+    await login(page);
+    await page.goto('/account');
+    await expect(page.getByText('Profile Bio')).toBeVisible();
+    await expectNoViolations(page);
+
+    await page.getByText('Profile Bio').locator('xpath=following-sibling::div[1]').getByRole('button').click();
+    await expect(page.getByLabel('Profile bio', { exact: true })).toBeVisible();
+    await expectNoViolations(page);
+  });
 });

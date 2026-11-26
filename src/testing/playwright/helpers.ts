@@ -12,6 +12,13 @@ export const SETTER = {
   password: process.env.TEST_SETTER_PASSWORD ?? process.env.TEST_PASSWORD!,
 };
 
+// Gym admin tests (F3.5) need an account with a gym_admin role. They are skipped
+// when TEST_ADMIN_EMAIL / TEST_ADMIN_PASSWORD are not set in .env.test.local.
+export const ADMIN = {
+  email: process.env.TEST_ADMIN_EMAIL ?? '',
+  password: process.env.TEST_ADMIN_PASSWORD ?? '',
+};
+
 export async function login(page: Page, account: { email: string; password: string } = CLIMBER) {
   await page.goto('/login');
   await page.getByPlaceholder('Email').fill(account.email);
