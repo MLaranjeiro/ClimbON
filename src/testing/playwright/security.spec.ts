@@ -106,9 +106,10 @@ test.describe('Stored XSS through the route form (N1.2)', () => {
     await form.getByRole('button', { name: 'Save Route' }).click();
     await expect(form).toBeHidden();
 
-    // Only the confirm() from deleting the route should ever open a dialog.
+    // No browser dialog should ever open: an alert() would mean the payload ran, and the
+    // delete confirmation is an in-app dialog.
     page.on('dialog', (d) => {
-      if (d.type() !== 'confirm') dialogFired = true;
+      dialogFired = true;
       d.accept();
     });
 
@@ -118,6 +119,11 @@ test.describe('Stored XSS through the route form (N1.2)', () => {
     expect(await page.evaluate(() => (window as unknown as { __xss?: number }).__xss)).toBeUndefined();
 
     await row.getByRole('button', { name: 'Delete route' }).click();
+    const confirm = page.getByRole('dialog', { name: 'Delete route?' });
+    // The route name is shown in the confirmation too, and must still be inert text
+    await expect(confirm).toContainText(name);
+    await expect(page.locator('img[src="x"]')).toHaveCount(0);
+    await confirm.getByRole('button', { name: 'Delete route' }).click();
     await expect(row).toHaveCount(0);
     expect(dialogFired).toBe(false);
   });

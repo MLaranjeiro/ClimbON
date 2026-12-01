@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useMemo, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Avatar } from '../components/Avatar';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { RouteMapPlacer } from '../components/RouteMapPlacer';
 import { useAuth } from '../context/auth';
@@ -227,6 +228,7 @@ export function AdminDashboard() {
   const [statusUpdatingId, setStatusUpdatingId] = useState<number | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [routeToDelete, setRouteToDelete] = useState<RouteRow | null>(null);
   const [revokingId, setRevokingId] = useState<number | null>(null);
   const [imageUploading, setImageUploading] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -358,13 +360,13 @@ export function AdminDashboard() {
     }
   }
 
+  // Runs once the setter confirms in the ConfirmDialog
   async function deleteRoute(route: RouteRow) {
-    if (!window.confirm(`Delete "${route.route_name}"? This can't be undone.`)) return;
-
     setDeletingId(route.id);
     setDeleteError(null);
     const { error } = await supabase.from('routes').delete().eq('id', route.id);
     setDeletingId(null);
+    setRouteToDelete(null);
 
     if (error) {
       setDeleteError(
@@ -469,6 +471,17 @@ export function AdminDashboard() {
             <div className="p-5 pb-0">
               <ErrorAlert message={deleteError} light />
             </div>
+          )}
+          {routeToDelete && (
+            <ConfirmDialog
+              title="Delete route?"
+              confirmLabel="Delete route"
+              busy={deletingId === routeToDelete.id}
+              onConfirm={() => deleteRoute(routeToDelete)}
+              onCancel={() => setRouteToDelete(null)}
+            >
+              <strong>{routeToDelete.route_name}</strong> will be permanently deleted. This can&apos;t be undone.
+            </ConfirmDialog>
           )}
           {routesLoading ? (
             <p className="text-gray-600 text-sm p-5">Loading…</p>
@@ -584,7 +597,7 @@ export function AdminDashboard() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => deleteRoute(route)}
+                            onClick={() => setRouteToDelete(route)}
                             disabled={deletingId === route.id}
                             className="text-gray-600 hover:text-red-900 disabled:opacity-50"
                             title="Delete route"

@@ -32,8 +32,8 @@ async function deleteRoute(page: Page, name: string) {
   const row = routeRow(page, name);
   await expect(page.getByRole('row').nth(1)).toBeVisible();
   if ((await row.count()) === 0) return;
-  page.once('dialog', (d) => d.accept());
   await row.getByRole('button', { name: 'Delete route' }).click();
+  await page.getByRole('dialog', { name: 'Delete route?' }).getByRole('button', { name: 'Delete route' }).click();
   await expect(row).toHaveCount(0);
 }
 

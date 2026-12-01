@@ -4,7 +4,6 @@ import {
   ChevronDown,
   Flame,
   MapPin,
-  MessageSquare,
   Mountain,
   Plus,
   Sparkles,
@@ -16,6 +15,7 @@ import {
 import { Link } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Avatar } from '../components/Avatar';
+import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { useAuth } from '../context/auth';
 import { BETA_VIDEO_BUCKET, betaVideoPathFromUrl } from '../lib/betaVideos';
@@ -116,6 +116,7 @@ export function Dashboard() {
   const [gradePeriodMenuOpen, setGradePeriodMenuOpen] = useState(false);
   const [deletingBetaId, setDeletingBetaId] = useState<number | null>(null);
   const [deleteBetaError, setDeleteBetaError] = useState<string | null>(null);
+  const [betaToDelete, setBetaToDelete] = useState<BetaRow | null>(null);
   const queryClient = useQueryClient();
 
   const { data: sends, isLoading: sendsLoading } = useQuery({
@@ -142,17 +143,16 @@ export function Dashboard() {
         .from('beta')
         .select('id, description_text, video_url, created_at, route:routes(id, route_name)')
         .eq('user_id', user!.id)
+        // The dashboard lists the climber's beta videos; text-only beta stays on the route pages
+        .not('video_url', 'is', null)
         .order('created_at', { ascending: false });
       if (error) throw error;
       return data as unknown as BetaRow[];
     },
   });
 
+  // Runs once the climber confirms in the ConfirmDialog
   async function deleteBeta(beta: BetaRow) {
-    const what = beta.video_url ? 'this beta and its video' : 'this beta';
-    const where = beta.route?.route_name ? ` on "${beta.route.route_name}"` : '';
-    if (!window.confirm(`Delete ${what}${where}? This can't be undone.`)) return;
-
     setDeletingBetaId(beta.id);
     setDeleteBetaError(null);
 
@@ -161,6 +161,7 @@ export function Dashboard() {
     const { error } = await supabase.from('beta').delete().eq('id', beta.id);
     if (error) {
       setDeletingBetaId(null);
+      setBetaToDelete(null);
       setDeleteBetaError(getErrorMessage(error, 'Couldn’t delete that beta. Please try again.'));
       logError('dashboard.beta-delete', error, { betaId: beta.id });
       return;
@@ -177,6 +178,7 @@ export function Dashboard() {
       beta.route ? queryClient.invalidateQueries({ queryKey: ['route-beta', beta.route.id] }) : null,
     ]);
     setDeletingBetaId(null);
+    setBetaToDelete(null);
   }
 
   // Attempts are logged for session history (Recent activity) but shouldn't inflate
@@ -433,45 +435,54 @@ export function Dashboard() {
                 <div className="w-11 h-11 rounded-full bg-gray-100 flex items-center justify-center">
                   <Video className="w-5 h-5 text-gray-400" />
                 </div>
-                <p className="text-sm font-medium text-gray-700">No beta uploaded yet</p>
+                <p className="text-sm font-medium text-gray-700">No beta videos uploaded yet</p>
                 <p className="text-xs text-gray-600 max-w-xs">
-                  Share a video or write-up from any route page to help other climbers send it.
+                  Add a video when you log a climb to show other climbers how you sent it.
                 </p>
               </div>
             ) : (
-              <ul className="divide-y divide-gray-200">
-                {betas.map((beta) => (
-                  <li key={beta.id} className="py-2 text-sm">
-                    <div className="flex items-center gap-2 text-gray-900 font-medium">
-                      <MessageSquare className="w-4 h-4 text-gray-600" />
-                      <span className="min-w-0 flex-1 truncate">{beta.route?.route_name ?? 'Unknown route'}</span>
-                      <button
-                        type="button"
-                        onClick={() => deleteBeta(beta)}
-                        disabled={deletingBetaId === beta.id}
-                        aria-label={`Delete beta for ${beta.route?.route_name ?? 'unknown route'}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-red-900 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-50"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        {deletingBetaId === beta.id ? 'Deleting…' : 'Delete'}
-                      </button>
-                    </div>
-                    {beta.description_text && (
-                      <p className="text-gray-600 mt-1 ml-6">{beta.description_text}</p>
-                    )}
-                    {beta.video_url && (
-                      <a
-                        href={beta.video_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="text-brand-600 text-xs hover:underline ml-6"
-                      >
-                        View video
-                      </a>
-                    )}
-                  </li>
-                ))}
+              <ul className="grid gap-4 sm:grid-cols-2" aria-label="Uploaded beta videos">
+                {betas.map((beta) => {
+                  const routeName = beta.route?.route_name ?? 'Unknown route';
+                  return (
+                    <li key={beta.id} className="text-sm">
+                      <div className="flex items-center gap-2 mb-2 text-gray-900 font-medium">
+                        <Video className="w-4 h-4 text-gray-600" aria-hidden="true" />
+                        <span className="min-w-0 flex-1 truncate">{routeName}</span>
+                        <button
+                          type="button"
+                          onClick={() => setBetaToDelete(beta)}
+                          disabled={deletingBetaId === beta.id}
+                          aria-label={`Delete beta video for ${routeName}`}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-red-900 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-50"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          {deletingBetaId === beta.id ? 'Deleting…' : 'Delete'}
+                        </button>
+                      </div>
+                      <video
+                        src={beta.video_url ?? undefined}
+                        controls
+                        preload="metadata"
+                        aria-label={`Beta video for ${routeName}`}
+                        className="w-full aspect-video rounded-lg bg-black"
+                      />
+                    </li>
+                  );
+                })}
               </ul>
+            )}
+            {betaToDelete && (
+              <ConfirmDialog
+                title="Delete beta video?"
+                confirmLabel="Delete video"
+                busy={deletingBetaId === betaToDelete.id}
+                onConfirm={() => deleteBeta(betaToDelete)}
+                onCancel={() => setBetaToDelete(null)}
+              >
+                Your beta video for <strong>{betaToDelete.route?.route_name ?? 'this route'}</strong> will be removed
+                from the route page and deleted from storage. This can&apos;t be undone.
+              </ConfirmDialog>
             )}
           </section>
 

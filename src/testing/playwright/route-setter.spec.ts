@@ -26,8 +26,8 @@ async function createRoute(page: Page, name: string, grade = 'V4') {
 async function deleteRoute(page: Page, name: string) {
   const row = routeRow(page, name);
   if ((await row.count()) === 0) return;
-  page.once('dialog', (d) => d.accept());
   await row.getByRole('button', { name: 'Delete route' }).click();
+  await page.getByRole('dialog', { name: 'Delete route?' }).getByRole('button', { name: 'Delete route' }).click();
   await expect(row).toHaveCount(0);
 }
 

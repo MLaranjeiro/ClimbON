@@ -32,7 +32,7 @@ async function expectNoViolations(page: Page) {
 
 test.describe('Accessibility — public pages', () => {
   for (const path of ['/login', '/register', '/forgot-password', '/reset-password']) {
-    test(`${path} has no WCAG 2.1 AA violations`, async ({ page }) => {
+    test(`${path} has no WCAG 2.1 AA or AAA contrast violations`, async ({ page }) => {
       await page.goto(path);
       await expect(page.getByRole('link').first()).toBeVisible();
       await expectNoViolations(page);
@@ -216,6 +216,18 @@ test.describe('Accessibility — route setter admin', () => {
     await page.getByRole('button', { name: 'Add route' }).click();
     await expect(page.getByRole('dialog', { name: 'Add New Route' })).toBeVisible();
     await expectNoViolations(page);
+  });
+
+  test('delete confirmation dialog', async ({ page }) => {
+    await openAdmin(page);
+    await page.getByRole('button', { name: 'Delete route' }).first().click();
+    const confirm = page.getByRole('dialog', { name: 'Delete route?' });
+    await expect(confirm).toBeVisible();
+    // Focus starts on Cancel so pressing Enter can't delete by accident
+    await expect(confirm.getByRole('button', { name: 'Cancel' })).toBeFocused();
+    await expectNoViolations(page);
+    await confirm.getByRole('button', { name: 'Cancel' }).click();
+    await expect(confirm).toBeHidden();
   });
 
   test('map placement tab', async ({ page }) => {
