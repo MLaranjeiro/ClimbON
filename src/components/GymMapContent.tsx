@@ -72,7 +72,7 @@ export function GymMapContent({ gym, sections, routes }: GymMapContentProps) {
         </GymMapViewer>
       ) : (
         <div>
-          <p className="text-gray-500 text-sm mb-4">This gym hasn't uploaded a map image yet — here's the wall directory instead.</p>
+          <p className="text-gray-600 text-sm mb-4">This gym hasn't uploaded a map image yet — here's the wall directory instead.</p>
           <WallDirectoryList sections={sections} routes={routes} onSelectSection={openSection} />
         </div>
       )}

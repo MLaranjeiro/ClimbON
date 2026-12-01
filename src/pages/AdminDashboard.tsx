@@ -400,7 +400,7 @@ export function AdminDashboard() {
       <div className="flex items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Route Setter admin</h1>
-          <p className="text-gray-500 mt-1">
+          <p className="text-gray-600 mt-1">
             {isPlatformAdmin
               ? 'Create, edit, and manage routes across every gym.'
               : 'Create, edit, and manage routes across your gyms.'}
@@ -434,7 +434,7 @@ export function AdminDashboard() {
           onClick={() => setTab('routes')}
           aria-pressed={effectiveTab === 'routes'}
           className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
-            effectiveTab === 'routes' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-500 hover:text-gray-900'
+            effectiveTab === 'routes' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-600 hover:text-gray-900'
           }`}
         >
           Routes
@@ -444,7 +444,7 @@ export function AdminDashboard() {
           onClick={() => setTab('map')}
           aria-pressed={effectiveTab === 'map'}
           className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
-            effectiveTab === 'map' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-500 hover:text-gray-900'
+            effectiveTab === 'map' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-600 hover:text-gray-900'
           }`}
         >
           Map
@@ -455,7 +455,7 @@ export function AdminDashboard() {
             onClick={() => setTab('team')}
             aria-pressed={effectiveTab === 'team'}
             className={`px-4 py-2 text-sm font-medium border-b-2 -mb-px ${
-              effectiveTab === 'team' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-500 hover:text-gray-900'
+              effectiveTab === 'team' ? 'border-brand-600 text-brand-600' : 'border-transparent text-gray-600 hover:text-gray-900'
             }`}
           >
             Team
@@ -471,14 +471,14 @@ export function AdminDashboard() {
             </div>
           )}
           {routesLoading ? (
-            <p className="text-gray-500 text-sm p-5">Loading…</p>
+            <p className="text-gray-600 text-sm p-5">Loading…</p>
           ) : !routes || routes.length === 0 ? (
-            <p className="text-gray-500 text-sm p-5">No routes yet. Add your first route to get started.</p>
+            <p className="text-gray-600 text-sm p-5">No routes yet. Add your first route to get started.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm min-w-[640px]">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-gray-500">
+                  <tr className="border-b border-gray-200 text-left text-gray-600">
                     <th className="px-5 py-3 font-medium">Route</th>
                     <th className="px-5 py-3 font-medium">Gym</th>
                     <th className="px-5 py-3 font-medium">
@@ -550,7 +550,7 @@ export function AdminDashboard() {
                       <td className="px-5 py-3">
                         <span
                           className={`badge ${
-                            route.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
+                            route.status === 'active' ? 'bg-green-100 text-green-900' : 'bg-gray-100 text-gray-700'
                           }`}
                         >
                           {route.status === 'active' ? 'Active' : 'Inactive'}
@@ -561,7 +561,7 @@ export function AdminDashboard() {
                           <button
                             type="button"
                             onClick={() => openEdit(route)}
-                            className="text-gray-500 hover:text-brand-600"
+                            className="text-gray-600 hover:text-brand-600"
                             aria-label="Edit route"
                           >
                             <Pencil className="w-4 h-4" />
@@ -570,7 +570,7 @@ export function AdminDashboard() {
                             type="button"
                             onClick={() => toggleStatus(route)}
                             disabled={statusUpdatingId === route.id}
-                            className="text-gray-500 hover:text-red-600 disabled:opacity-50"
+                            className="text-gray-600 hover:text-red-900 disabled:opacity-50"
                             title={route.status === 'active' ? 'Deactivate route' : 'Activate route'}
                             aria-label={route.status === 'active' ? 'Deactivate route' : 'Activate route'}
                           >
@@ -586,7 +586,7 @@ export function AdminDashboard() {
                             type="button"
                             onClick={() => deleteRoute(route)}
                             disabled={deletingId === route.id}
-                            className="text-gray-500 hover:text-red-600 disabled:opacity-50"
+                            className="text-gray-600 hover:text-red-900 disabled:opacity-50"
                             title="Delete route"
                             aria-label="Delete route"
                           >
@@ -609,12 +609,12 @@ export function AdminDashboard() {
 
       {effectiveTab === 'map' &&
         (managedGymLoading ? (
-          <p className="text-gray-500 text-sm">Loading…</p>
+          <p className="text-gray-600 text-sm">Loading…</p>
         ) : managedGym?.map_image_url && effectiveGymId != null ? (
           <RouteMapPlacer gymId={effectiveGymId} mapImageUrl={managedGym.map_image_url} />
         ) : (
           <section className="card-light">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-600">
               This gym has no map image yet. A platform admin can upload one in Manage Gyms, then routes can be
               placed here.
             </p>
@@ -639,9 +639,9 @@ export function AdminDashboard() {
           {trimmedSearch.length >= 2 && (
             <div className="mt-3 space-y-2">
               {searching ? (
-                <p className="text-sm text-gray-500">Searching…</p>
+                <p className="text-sm text-gray-600">Searching…</p>
               ) : searchMatches.length === 0 ? (
-                <p className="text-sm text-gray-500">No matching users.</p>
+                <p className="text-sm text-gray-600">No matching users.</p>
               ) : (
                 searchMatches.map((u) => (
                   <div
@@ -652,7 +652,7 @@ export function AdminDashboard() {
                       <Avatar src={u.avatar_url} name={u.username} size={32} />
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-gray-900">{u.username}</p>
-                        <p className="text-xs text-gray-500">{u.email}</p>
+                        <p className="text-xs text-gray-600">{u.email}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -685,14 +685,14 @@ export function AdminDashboard() {
       {effectiveTab === 'team' && canManageTeam && (
         <section className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           {teamLoading ? (
-            <p className="text-gray-500 text-sm p-5">Loading…</p>
+            <p className="text-gray-600 text-sm p-5">Loading…</p>
           ) : !team || team.length === 0 ? (
-            <p className="text-gray-500 text-sm p-5">No team members yet.</p>
+            <p className="text-gray-600 text-sm p-5">No team members yet.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm min-w-[480px]">
                 <thead>
-                  <tr className="border-b border-gray-200 text-left text-gray-500">
+                  <tr className="border-b border-gray-200 text-left text-gray-600">
                     <th className="px-5 py-3 font-medium">Member</th>
                     <th className="px-5 py-3 font-medium">Role</th>
                     <th className="px-5 py-3 font-medium text-right">Actions</th>
@@ -706,14 +706,14 @@ export function AdminDashboard() {
                           <Avatar src={member.profile?.avatar_url} name={member.profile?.username} size={32} />
                           <div>
                             <p className="font-medium text-gray-900">{member.profile?.username ?? 'Unknown user'}</p>
-                            <p className="text-xs text-gray-500">{member.profile?.email}</p>
+                            <p className="text-xs text-gray-600">{member.profile?.email}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-5 py-3">
                         <span
                           className={`badge ${
-                            member.role === 'gym_admin' ? 'bg-violet-100 text-violet-700' : 'bg-blue-100 text-blue-700'
+                            member.role === 'gym_admin' ? 'bg-violet-100 text-violet-900' : 'bg-blue-100 text-blue-900'
                           }`}
                         >
                           {member.role === 'gym_admin' ? 'Gym Admin' : 'Route Setter'}
@@ -724,7 +724,7 @@ export function AdminDashboard() {
                           type="button"
                           onClick={() => revokeMember(member)}
                           disabled={revokingId === member.id}
-                          className="text-gray-500 hover:text-red-600 disabled:opacity-50 text-sm font-medium"
+                          className="text-gray-600 hover:text-red-900 disabled:opacity-50 text-sm font-medium"
                         >
                           {revokingId === member.id ? 'Revoking…' : 'Revoke'}
                         </button>
@@ -749,7 +749,7 @@ export function AdminDashboard() {
             <div className="flex items-start justify-between gap-4 border-b border-gray-200 px-6 py-5">
               <div>
                 <h2 id="route-form-title" className="text-lg font-bold text-gray-900">{isCreating ? 'Add New Route' : 'Edit Route'}</h2>
-                <p className="text-sm text-gray-500 mt-0.5">
+                <p className="text-sm text-gray-600 mt-0.5">
                   {isCreating
                     ? 'Fill in the details below to add a new climbing route.'
                     : 'Update the details for this route.'}
@@ -845,7 +845,7 @@ export function AdminDashboard() {
                     ))}
                   </select>
                   {form.gymId && formSections && formSections.length === 0 && (
-                    <p className="text-xs text-gray-500 mt-1">No sections set up for this gym yet.</p>
+                    <p className="text-xs text-gray-600 mt-1">No sections set up for this gym yet.</p>
                   )}
                 </div>
 
@@ -885,7 +885,7 @@ export function AdminDashboard() {
                           }))
                         }
                         aria-pressed={active}
-                        className={`badge cursor-pointer ${active ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-600'}`}
+                        className={`badge cursor-pointer ${active ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-700'}`}
                       >
                         {style}
                       </button>
@@ -914,7 +914,7 @@ export function AdminDashboard() {
                       <button
                         type="button"
                         onClick={removeImage}
-                        className="bg-white/90 hover:bg-white text-red-600 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
+                        className="bg-white/90 hover:bg-white text-red-900 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
                       >
                         Remove
                       </button>
@@ -925,7 +925,7 @@ export function AdminDashboard() {
                     type="button"
                     onClick={() => imageInputRef.current?.click()}
                     disabled={imageUploading || !form.gymId}
-                    className="w-full h-32 flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-gray-400 hover:text-gray-600 disabled:opacity-50"
+                    className="w-full h-32 flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 text-gray-600 hover:border-gray-400 hover:text-gray-600 disabled:opacity-50"
                   >
                     {imageUploading ? (
                       <Loader2 className="w-5 h-5 animate-spin" />

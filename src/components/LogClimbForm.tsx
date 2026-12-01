@@ -163,12 +163,12 @@ export function LogClimbForm({ routeId, routeName, grade, sectionName, onDone }:
         <span className={`badge text-sm font-bold px-3 py-1 ${getGradeBadgeClasses(grade)}`}>{grade}</span>
         <div className="min-w-0">
           <p className="font-semibold text-gray-900 truncate">{routeName}</p>
-          {sectionName && <p className="text-xs text-gray-500">{sectionName}</p>}
+          {sectionName && <p className="text-xs text-gray-600">{sectionName}</p>}
         </div>
       </div>
 
       {isLogged && (
-        <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+        <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
           You've already sent this climb — logging again adds a new entry to your history.
         </p>
       )}
@@ -253,7 +253,7 @@ export function LogClimbForm({ routeId, routeName, grade, sectionName, onDone }:
                 type="button"
                 onClick={() => setGradeOverride(g)}
                 className={`w-full h-9 rounded-lg text-sm font-semibold transition-colors ${
-                  active ? getGradeBadgeClasses(g) : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  active ? getGradeBadgeClasses(g) : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                 }`}
               >
                 {g}
@@ -294,12 +294,12 @@ export function LogClimbForm({ routeId, routeName, grade, sectionName, onDone }:
                   <button
                     type="button"
                     onClick={removeVideo}
-                    className="bg-white/90 hover:bg-white text-red-600 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
+                    className="bg-white/90 hover:bg-white text-red-900 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <p className="text-xs text-gray-500 mt-1 truncate">{videoFileName}</p>
+                <p className="text-xs text-gray-600 mt-1 truncate">{videoFileName}</p>
               </div>
             </>
           ) : (

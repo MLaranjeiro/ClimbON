@@ -65,7 +65,7 @@ export function SectionClimbsContent({ gymId, sectionId, onSelectRoute }: Sectio
     <div className="space-y-6">
       <div>
         <h2 className="text-lg font-bold text-gray-900">{title}</h2>
-        <p className="text-gray-500 mt-0.5 text-sm">
+        <p className="text-gray-600 mt-0.5 text-sm">
           {sectionRoutes.length} climb{sectionRoutes.length === 1 ? '' : 's'}
         </p>
       </div>
@@ -83,11 +83,11 @@ export function SectionClimbsContent({ gymId, sectionId, onSelectRoute }: Sectio
       </div>
 
       {isLoading ? (
-        <p className="text-gray-500 text-sm">Loading…</p>
+        <p className="text-gray-600 text-sm">Loading…</p>
       ) : sectionRoutes.length === 0 ? (
-        <p className="text-gray-500 text-sm">No climbs in this section yet.</p>
+        <p className="text-gray-600 text-sm">No climbs in this section yet.</p>
       ) : visible.length === 0 ? (
-        <p className="text-gray-500 text-sm">No climbs match "{query}".</p>
+        <p className="text-gray-600 text-sm">No climbs match "{query}".</p>
       ) : (
         <div className="space-y-2">
           {visible.map((route) => (
@@ -104,7 +104,7 @@ export function SectionClimbsContent({ gymId, sectionId, onSelectRoute }: Sectio
               {route.styles.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 justify-end shrink-0">
                   {route.styles.slice(0, 3).map((style) => (
-                    <span key={style} className="badge bg-gray-100 text-gray-600 text-xs">
+                    <span key={style} className="badge bg-gray-100 text-gray-700 text-xs">
                       {style}
                     </span>
                   ))}

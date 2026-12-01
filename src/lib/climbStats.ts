@@ -38,6 +38,15 @@ export function countClimbsPerGrade(grades: RouteGrade[]): { grade: RouteGrade; 
   }));
 }
 
+// sends.date_completed is a plain calendar date ("2026-12-01"). new Date() reads that
+// format as UTC midnight, which is the previous evening anywhere west of UTC — so a
+// climb logged today showed as "Yesterday" in Toronto. Read it as local midnight instead.
+export function parseLocalDate(dateStr: string): Date {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if (!match) return new Date(dateStr);
+  return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+}
+
 // Weeks start on Sunday, at local midnight.
 export function getWeekStart(date: Date): number {
   const d = new Date(date);
@@ -50,7 +59,7 @@ export function getWeekStart(date: Date): number {
 // A week with no climbs ends the streak; climbing several times in a week counts once.
 export function computeWeeklyStreak(dates: string[], now: Date = new Date()): number {
   if (dates.length === 0) return 0;
-  const weeks = new Set(dates.map((d) => getWeekStart(new Date(d))));
+  const weeks = new Set(dates.map((d) => getWeekStart(parseLocalDate(d))));
   let streak = 0;
   const cursor = new Date(getWeekStart(now));
   while (weeks.has(cursor.getTime())) {

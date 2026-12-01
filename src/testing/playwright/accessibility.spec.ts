@@ -8,13 +8,24 @@ import { login, openAdmin, openFirstGym } from './helpers';
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
+// N3.1 also names 1.4.6 Contrast (Enhanced), the AAA level: 7:1 for normal text and
+// 4.5:1 for large text. axe-core ships this as a separate rule that is off by default,
+// so it is run explicitly alongside the AA rule set on every scan.
+const ENHANCED_CONTRAST_RULE = 'color-contrast-enhanced';
+
 async function expectNoViolations(page: Page) {
-  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
-  const summary = results.violations.map((v) => ({
+  const aa = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze();
+  const aaa = await new AxeBuilder({ page }).withRules([ENHANCED_CONTRAST_RULE]).analyze();
+  const summary = [...aa.violations, ...aaa.violations].map((v) => ({
     rule: v.id,
     impact: v.impact,
     help: v.help,
-    nodes: v.nodes.map((n) => n.target.join(' ')),
+    // Contrast failures also report the colours and ratio, so the fix is obvious from the output
+    nodes: v.nodes.map((n) => {
+      const data = n.any[0]?.data as { fgColor?: string; bgColor?: string; contrastRatio?: number } | undefined;
+      const target = n.target.join(' ');
+      return data?.fgColor ? `${target} (${data.fgColor} on ${data.bgColor}, ${data.contrastRatio}:1)` : target;
+    }),
   }));
   expect(summary).toEqual([]);
 }
@@ -73,13 +84,71 @@ test.describe('Accessibility — search UI (F7) and navigation', () => {
     await expectNoViolations(page);
   });
 
-  test('route detail modal opened from the list', async ({ page }) => {
+  test('route detail modal and log climb form opened from the list', async ({ page }) => {
     await openFirstGym(page);
     await page.getByRole('button', { name: 'List', exact: true }).click();
     const firstRoute = page.getByRole('list', { name: 'Climbs' }).getByRole('button').first();
-    test.skip((await firstRoute.count()) === 0, 'Gym has no active routes to open');
+    await expect(firstRoute).toBeVisible();
     await firstRoute.click();
-    await expect(page.getByRole('dialog', { name: 'Route details' })).toBeVisible();
+    const dialog = page.getByRole('dialog', { name: 'Route details' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('Loading…')).toHaveCount(0);
+    await expectNoViolations(page);
+
+    await dialog.getByRole('button', { name: /^Log (Climb|Again)$/ }).click();
+    await expect(dialog.getByRole('heading', { name: 'Log Climb' })).toBeVisible();
+    await expectNoViolations(page);
+  });
+});
+
+test.describe('Accessibility — other climber pages', () => {
+  test.beforeEach(async ({ page }) => {
+    await login(page);
+  });
+
+  test('gym map', async ({ page }) => {
+    const gymUrl = await openFirstGym(page);
+    await page.goto(`${gymUrl}/map`);
+    await expect(page.getByRole('heading', { name: /Gym Map$/ })).toBeVisible();
+    await expect(page.getByText('Loading…')).toHaveCount(0);
+    await expectNoViolations(page);
+  });
+
+  test('gym about page', async ({ page }) => {
+    const gymUrl = await openFirstGym(page);
+    await page.goto(`${gymUrl}/about`);
+    await expect(page.getByRole('heading', { name: /^About / })).toBeVisible();
+    await expectNoViolations(page);
+  });
+
+  test('wall section carousel opened from the wall directory', async ({ page }) => {
+    await openFirstGym(page);
+    // Wall cards are buttons whose name comes from the wall's heading
+    await page.getByRole('main').locator('button:has(h2)').first().click();
+    const dialog = page.getByRole('dialog', { name: 'Route details' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByText('Loading…')).toHaveCount(0);
+    await expectNoViolations(page);
+  });
+
+  test('full route detail page', async ({ page }) => {
+    // The page is normally reached from a climber's history, which the test account may
+    // not have, so take a route id from the gym's own routes request instead.
+    const routesResponse = page.waitForResponse(
+      (res) => res.url().includes('/rest/v1/routes') && res.request().method() === 'GET' && res.ok(),
+    );
+    const gymUrl = await openFirstGym(page);
+    const routes = (await (await routesResponse).json()) as { id: number }[];
+    expect(routes.length).toBeGreaterThan(0);
+    await page.goto(`${gymUrl}/climbs/${routes[0].id}`);
+    await expect(page.getByRole('heading', { name: 'Beta' })).toBeVisible();
+    await expect(page.getByText('Loading…')).toHaveCount(0);
+    await expectNoViolations(page);
+  });
+
+  test('404 page', async ({ page }) => {
+    await page.goto('/this-page-does-not-exist');
+    await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
     await expectNoViolations(page);
   });
 });

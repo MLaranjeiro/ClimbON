@@ -52,7 +52,7 @@ export function ChooseUsername() {
           ClimbON
         </div>
         <h1 className="text-lg font-semibold text-gray-900 text-center mb-1">Choose a username</h1>
-        <p className="text-gray-500 text-sm text-center mb-8">
+        <p className="text-gray-600 text-sm text-center mb-8">
           One more step — pick a username other climbers will see.
         </p>
 

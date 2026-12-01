@@ -22,7 +22,7 @@ export function GymMapFilterBar({ selectedGrades, onToggleGrade, onReset, shownC
               key={grade}
               type="button"
               onClick={() => onToggleGrade(grade)}
-              className={`badge cursor-pointer ${active ? getGradeBadgeClasses(grade) : 'bg-gray-100 text-gray-600'}`}
+              className={`badge cursor-pointer ${active ? getGradeBadgeClasses(grade) : 'bg-gray-100 text-gray-700'}`}
             >
               {grade}
             </button>
@@ -33,13 +33,13 @@ export function GymMapFilterBar({ selectedGrades, onToggleGrade, onReset, shownC
         <button
           type="button"
           onClick={onReset}
-          className="text-sm font-medium text-gray-500 hover:text-red-600 shrink-0"
+          className="text-sm font-medium text-gray-600 hover:text-red-900 shrink-0"
         >
           Reset
         </button>
       )}
       {totalCount != null && shownCount != null && (
-        <span className="text-xs text-gray-400 shrink-0">
+        <span className="text-xs text-gray-600 shrink-0">
           {shownCount} of {totalCount} climb{totalCount === 1 ? '' : 's'} shown
         </span>
       )}

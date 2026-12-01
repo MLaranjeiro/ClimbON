@@ -61,7 +61,7 @@ export function Register() {
     return (
       <div className="text-center">
         <h2 className="text-xl font-bold text-gray-900 mb-2">Check your email</h2>
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-600 text-sm">
           We sent a confirmation link to {email}. Confirm your address, then log in.
         </p>
       </div>
@@ -97,7 +97,7 @@ export function Register() {
           required
         />
         {password.length > 0 && !passwordCheck.valid && (
-          <ul className="mt-2 text-xs text-red-600 list-disc list-inside">
+          <ul className="mt-2 text-xs text-red-900 list-disc list-inside">
             {passwordCheck.errors.map((err) => (
               <li key={err}>{err}</li>
             ))}

@@ -254,7 +254,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
   if (gymLoading || !activeForm) {
     return (
       <div className="card-light">
-        <p className="text-gray-500 text-sm">Loading…</p>
+        <p className="text-gray-600 text-sm">Loading…</p>
       </div>
     );
   }
@@ -276,7 +276,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                 onChange={(e) => updateForm({ city: e.target.value })}
                 placeholder="e.g. Toronto"
               />
-              <p className="text-xs text-gray-500 mt-1">Shown on the gym card.</p>
+              <p className="text-xs text-gray-600 mt-1">Shown on the gym card.</p>
             </div>
             <div>
               <label htmlFor="gymLocation" className="block text-sm text-gray-600 mb-1">
@@ -289,7 +289,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                 onChange={(e) => updateForm({ locationAddress: e.target.value })}
                 placeholder="Street address"
               />
-              <p className="text-xs text-gray-500 mt-1">Shown on the gym's Info page.</p>
+              <p className="text-xs text-gray-600 mt-1">Shown on the gym's Info page.</p>
             </div>
           </div>
 
@@ -356,7 +356,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                     key={amenity}
                     type="button"
                     onClick={() => toggleAmenity(amenity)}
-                    className={`badge cursor-pointer ${active ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-600'}`}
+                    className={`badge cursor-pointer ${active ? 'bg-brand-600 text-white' : 'bg-gray-100 text-gray-700'}`}
                   >
                     {amenity}
                   </button>
@@ -367,7 +367,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
 
           <div>
             <label className="block text-sm text-gray-600 mb-1">Cover photo</label>
-            <p className="text-xs text-gray-500 mb-2">Shown as the background on this gym's card in the gym picker.</p>
+            <p className="text-xs text-gray-600 mb-2">Shown as the background on this gym's card in the gym picker.</p>
             {activeForm.coverImageUrl ? (
               <div className="relative">
                 <img
@@ -386,7 +386,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                   <button
                     type="button"
                     onClick={() => updateForm({ coverImageUrl: '' })}
-                    className="bg-white/90 hover:bg-white text-red-600 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
+                    className="bg-white/90 hover:bg-white text-red-900 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
                   >
                     Remove
                   </button>
@@ -397,7 +397,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                 type="button"
                 onClick={() => coverInputRef.current?.click()}
                 disabled={coverUploading}
-                className="w-full h-32 flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-gray-400 disabled:opacity-50"
+                className="w-full h-32 flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 text-gray-600 hover:border-gray-400 disabled:opacity-50"
               >
                 {coverUploading ? (
                   <Loader2 className="w-5 h-5 animate-spin" />
@@ -441,7 +441,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                   type="button"
                   onClick={() => logoInputRef.current?.click()}
                   disabled={logoUploading}
-                  className="w-24 h-24 flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-gray-400 disabled:opacity-50"
+                  className="w-24 h-24 flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 text-gray-600 hover:border-gray-400 disabled:opacity-50"
                 >
                   {logoUploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <ImagePlus className="w-5 h-5" />}
                 </button>
@@ -476,7 +476,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                   type="button"
                   onClick={() => mapInputRef.current?.click()}
                   disabled={mapUploading}
-                  className="w-full h-24 flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-gray-400 disabled:opacity-50"
+                  className="w-full h-24 flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 text-gray-600 hover:border-gray-400 disabled:opacity-50"
                 >
                   {mapUploading ? <Loader2 className="w-5 h-5 animate-spin" /> : <ImagePlus className="w-5 h-5" />}
                 </button>
@@ -497,14 +497,14 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               {saving ? 'Saving…' : 'Save'}
             </button>
-            {saved && <span className="text-sm text-green-700">Saved.</span>}
+            {saved && <span className="text-sm text-green-900">Saved.</span>}
           </div>
         </form>
       </section>
 
       <section className="card-light">
         <h2 className="text-lg font-bold text-gray-900 mb-1">Walls</h2>
-        <p className="text-sm text-gray-500 mb-4">
+        <p className="text-sm text-gray-600 mb-4">
           Add a wall, then upload a photo for it — shown as its thumbnail in the wall picker.
         </p>
 
@@ -554,7 +554,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                       <button
                         type="button"
                         onClick={() => removeSectionImage(section.id)}
-                        className="bg-white/90 hover:bg-white text-red-600 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
+                        className="bg-white/90 hover:bg-white text-red-900 text-xs font-medium px-2.5 py-1.5 rounded-lg shadow-sm"
                       >
                         Remove
                       </button>
@@ -565,7 +565,7 @@ export function GymProfileEditor({ gymId }: { gymId: number }) {
                     type="button"
                     onClick={() => sectionInputRefs.current[section.id]?.click()}
                     disabled={sectionUploading[section.id]}
-                    className="w-full h-28 flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 text-gray-500 hover:border-gray-400 disabled:opacity-50"
+                    className="w-full h-28 flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-gray-300 text-gray-600 hover:border-gray-400 disabled:opacity-50"
                   >
                     {sectionUploading[section.id] ? (
                       <Loader2 className="w-5 h-5 animate-spin" />

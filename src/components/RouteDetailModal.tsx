@@ -160,7 +160,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
-                      <span className="text-xs text-gray-500 shrink-0">
+                      <span className="text-xs text-gray-600 shrink-0">
                         {currentIndex + 1} / {sortedSiblings.length}
                       </span>
                     </>
@@ -180,7 +180,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
 
           {view === 'detail' && hasSiblings && (
             <div className="shrink-0 flex items-center gap-3 px-4 py-2 border-b border-gray-100 text-xs">
-              <span className="text-gray-500 font-medium shrink-0">Sort:</span>
+              <span className="text-gray-600 font-medium shrink-0">Sort:</span>
               {(
                 [
                   ['grade', 'Grade'],
@@ -193,7 +193,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                   type="button"
                   onClick={() => toggleSort(column)}
                   className={`flex items-center gap-1 font-medium ${
-                    sortColumn === column ? 'text-gray-900' : 'text-gray-500 hover:text-gray-700'
+                    sortColumn === column ? 'text-gray-900' : 'text-gray-600 hover:text-gray-700'
                   }`}
                 >
                   {label}
@@ -213,7 +213,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
 
           <div className="p-5 flex-1 min-h-0 overflow-y-auto">
             {isLoading || !route ? (
-              <p className="text-gray-500 text-sm">Loading…</p>
+              <p className="text-gray-600 text-sm">Loading…</p>
             ) : view === 'log' ? (
               <LogClimbForm
                 routeId={route.id}
@@ -229,10 +229,10 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                     <span className={`badge ${getGradeBadgeClasses(route.grade)}`}>{route.grade}</span>
                     <h2 className="text-lg font-bold text-gray-900 truncate">{route.route_name}</h2>
                     {route.section && (
-                      <span className="text-sm text-gray-500 shrink-0">on {route.section.section_name}</span>
+                      <span className="text-sm text-gray-600 shrink-0">on {route.section.section_name}</span>
                     )}
                     {isLogged && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 text-xs font-semibold shrink-0">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-100 px-2 py-0.5 text-xs font-semibold shrink-0">
                         <CheckCircle className="w-3 h-3" />
                         Sent{loggedGrade ? ` (${loggedGrade})` : ''}
                       </span>
@@ -259,37 +259,37 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="rounded-lg border border-gray-200 p-3 text-center">
                     <div className="text-lg font-bold text-gray-900">{route.grade}</div>
-                    <div className="text-xs text-gray-500">Gym grade</div>
+                    <div className="text-xs text-gray-600">Gym grade</div>
                   </div>
                   <div className="rounded-lg border border-gray-200 p-3 text-center">
                     <div className="text-lg font-bold text-gray-900">{stats?.communityGrade ?? '—'}</div>
-                    <div className="text-xs text-gray-500">Community grade</div>
+                    <div className="text-xs text-gray-600">Community grade</div>
                   </div>
                   <div className="rounded-lg border border-gray-200 p-3 text-center">
                     <div className="text-lg font-bold text-gray-900">{stats?.sendCount ?? 0}</div>
-                    <div className="text-xs text-gray-500">Sends</div>
+                    <div className="text-xs text-gray-600">Sends</div>
                   </div>
                   <div className="rounded-lg border border-gray-200 p-3 text-center">
                     <div className="text-lg font-bold text-gray-900 truncate">
                       {route.section?.section_name ?? '—'}
                     </div>
-                    <div className="text-xs text-gray-500">Wall</div>
+                    <div className="text-xs text-gray-600">Wall</div>
                   </div>
                 </div>
 
                 <section>
-                  <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">
+                  <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-3">
                     Community grading
                   </h3>
                   <div className="rounded-lg border border-gray-200 p-4 min-h-[140px] flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">
                         <CheckCircle className="w-3.5 h-3.5" />
                         Senders
                       </div>
                       <div className="flex items-baseline gap-2">
                         <span className="text-2xl font-bold text-gray-900">{stats?.communityGrade ?? '—'}</span>
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-gray-600">
                           {stats?.communityGrade
                             ? `avg ${stats.avgDifficulty!.toFixed(1)} · ${stats.ratingCount} send${stats.ratingCount === 1 ? '' : 's'}`
                             : 'No community grades yet'}
@@ -319,7 +319,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                                       }}
                                     />
                                   </div>
-                                  <span className="w-4 text-xs text-gray-500 text-right shrink-0">{row.count}</span>
+                                  <span className="w-4 text-xs text-gray-600 text-right shrink-0">{row.count}</span>
                                 </div>
                               );
                             })}
@@ -335,7 +335,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                     </div>
 
                     <div className="pt-4">
-                      <div className="flex items-center gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">
                         <Star className="w-3.5 h-3.5" />
                         Quality
                       </div>
@@ -352,7 +352,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                             );
                           })}
                         </div>
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-gray-600">
                           {stats?.avgQuality != null
                             ? `${stats.avgQuality.toFixed(1)} · ${stats.qualityCount} rating${stats.qualityCount === 1 ? '' : 's'}`
                             : 'No ratings yet'}
@@ -367,7 +367,7 @@ export function RouteDetailModal({ routeId, siblingRoutes, onClose, onNavigate }
                   {!beta || beta.length === 0 ? (
                     <div className="rounded-xl border-2 border-dashed border-gray-200 py-8 flex flex-col items-center justify-center gap-2 text-center">
                       <Video className="w-6 h-6 text-gray-400" />
-                      <p className="text-gray-500 text-sm">No betas yet. Be the first to share one!</p>
+                      <p className="text-gray-600 text-sm">No betas yet. Be the first to share one!</p>
                     </div>
                   ) : (
                     <BetaList beta={beta} />

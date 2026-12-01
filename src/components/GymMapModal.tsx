@@ -27,9 +27,9 @@ export function GymMapModal({ gymId, onClose }: { gymId: number; onClose: () => 
       }
     >
       {gymLoading ? (
-        <p className="text-gray-500 text-sm">Loading…</p>
+        <p className="text-gray-600 text-sm">Loading…</p>
       ) : !gym ? (
-        <p className="text-gray-500 text-sm">Gym not found.</p>
+        <p className="text-gray-600 text-sm">Gym not found.</p>
       ) : (
         <GymMapContent gym={gym} sections={filteredSections} routes={filteredRoutes} />
       )}

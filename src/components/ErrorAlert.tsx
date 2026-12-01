@@ -6,7 +6,7 @@ export function ErrorAlert({ message, light }: { message: string; light?: boolea
       role="alert"
       className={
         light
-          ? 'flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700'
+          ? 'flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-900'
           : 'flex items-start gap-2 rounded-lg border border-red-900 bg-red-950/40 px-3 py-2 text-sm text-red-300'
       }
     >

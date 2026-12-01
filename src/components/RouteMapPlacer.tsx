@@ -105,7 +105,7 @@ export function RouteMapPlacer({ gymId, mapImageUrl }: { gymId: number; mapImage
   return (
     <section className="card-light">
       <h2 className="text-lg font-bold text-gray-900 mb-1">Place routes on the map</h2>
-      <p className="text-sm text-gray-500 mb-4">
+      <p className="text-sm text-gray-600 mb-4">
         Walls are already labeled in the map image itself — pick a wall, then click "Place on map" next to a route
         and click the map where it is.
       </p>
@@ -167,14 +167,14 @@ export function RouteMapPlacer({ gymId, mapImageUrl }: { gymId: number; mapImage
           />
           <div className="space-y-2 max-h-96 overflow-y-auto">
             {mapRoutesLoading ? (
-              <p className="text-sm text-gray-500">Loading…</p>
+              <p className="text-sm text-gray-600">Loading…</p>
             ) : (
               (() => {
                 const filtered = (mapRoutes ?? [])
                   .filter((r) => routeWallFilter == null || r.section_id === routeWallFilter)
                   .filter((r) => r.route_name.toLowerCase().includes(routeSearch.toLowerCase()));
                 if (filtered.length === 0) {
-                  return <p className="text-sm text-gray-500">No routes match.</p>;
+                  return <p className="text-sm text-gray-600">No routes match.</p>;
                 }
                 const notPlaced = filtered.filter((r) => r.map_x == null);
                 const placed = filtered.filter((r) => r.map_x != null);
@@ -192,7 +192,7 @@ export function RouteMapPlacer({ gymId, mapImageUrl }: { gymId: number; mapImage
                       />
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-gray-900 truncate">{r.route_name}</p>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-gray-600">
                           {r.grade} · {r.map_x != null ? 'Placed' : 'Not placed'}
                         </p>
                       </div>
@@ -213,7 +213,7 @@ export function RouteMapPlacer({ gymId, mapImageUrl }: { gymId: number; mapImage
                         <button
                           type="button"
                           onClick={() => clearPosition(r.id)}
-                          className="text-xs font-medium text-gray-600 hover:text-red-600"
+                          className="text-xs font-medium text-gray-600 hover:text-red-900"
                         >
                           Clear
                           <span className="sr-only"> map position: {r.route_name}</span>
@@ -226,21 +226,21 @@ export function RouteMapPlacer({ gymId, mapImageUrl }: { gymId: number; mapImage
                 return (
                   <>
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-1.5">
                         Not placed ({notPlaced.length})
                       </p>
                       {notPlaced.length === 0 ? (
-                        <p className="text-sm text-gray-500 italic">All routes placed.</p>
+                        <p className="text-sm text-gray-600 italic">All routes placed.</p>
                       ) : (
                         <div className="space-y-2">{notPlaced.map(renderRoute)}</div>
                       )}
                     </div>
                     <div className="mt-4">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1.5">
+                      <p className="text-xs font-semibold uppercase tracking-wide text-gray-600 mb-1.5">
                         Placed ({placed.length})
                       </p>
                       {placed.length === 0 ? (
-                        <p className="text-sm text-gray-500 italic">No routes placed yet.</p>
+                        <p className="text-sm text-gray-600 italic">No routes placed yet.</p>
                       ) : (
                         <div className="space-y-2">{placed.map(renderRoute)}</div>
                       )}

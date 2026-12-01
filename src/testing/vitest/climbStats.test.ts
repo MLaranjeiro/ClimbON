@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeWeeklyStreak, countClimbsPerGrade, getDistinctSends } from '../../lib/climbStats';
+import { computeWeeklyStreak, countClimbsPerGrade, getDistinctSends, parseLocalDate } from '../../lib/climbStats';
 import type { SendType } from '../../types';
 
 function send(routeId: number | null, date: string, send_type: SendType = 'send') {
@@ -103,5 +103,21 @@ describe('computeWeeklyStreak', () => {
 
   it('is 0 with no climbs at all', () => {
     expect(computeWeeklyStreak([], now)).toBe(0);
+  });
+});
+
+describe('parseLocalDate (date_completed is a calendar date)', () => {
+  it('reads a YYYY-MM-DD date as local midnight, not UTC', () => {
+    const d = parseLocalDate('2026-12-01');
+    expect([d.getFullYear(), d.getMonth(), d.getDate(), d.getHours()]).toEqual([2026, 11, 1, 0]);
+  });
+
+  it('falls back to the normal Date parser for full timestamps', () => {
+    expect(parseLocalDate('2026-12-01T15:30:00Z').getTime()).toBe(Date.UTC(2026, 11, 1, 15, 30));
+  });
+
+  it('counts a climb logged on a Sunday in that same week, west of UTC too', () => {
+    // 2026-11-29 is the Sunday that starts the week of Tuesday 2026-12-01
+    expect(computeWeeklyStreak(['2026-11-29'], new Date(2026, 11, 1, 12))).toBe(1);
   });
 });

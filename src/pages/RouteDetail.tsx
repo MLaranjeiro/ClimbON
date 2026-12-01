@@ -15,8 +15,8 @@ export function RouteDetail() {
   const { route, isLoading, beta, stats } = useRouteDetail(id);
   const { isLogged, loggedGrade } = useMyRouteLog(id);
 
-  if (isLoading) return <p className="text-gray-500 text-sm">Loading…</p>;
-  if (!route) return <p className="text-gray-500 text-sm">Route not found.</p>;
+  if (isLoading) return <p className="text-gray-600 text-sm">Loading…</p>;
+  if (!route) return <p className="text-gray-600 text-sm">Route not found.</p>;
 
   return (
     <div className="max-w-[1400px] mx-auto">
@@ -25,7 +25,7 @@ export function RouteDetail() {
           <Link to={`/gyms/${gymSlug}`} className="text-sm text-brand-600 hover:underline">
             {route.gym?.gym_name ?? 'Gym'}
           </Link>
-          {route.section && <span className="text-sm text-gray-400"> · {route.section.section_name}</span>}
+          {route.section && <span className="text-sm text-gray-600"> · {route.section.section_name}</span>}
         </div>
 
         {route.image_url ? (
@@ -43,9 +43,9 @@ export function RouteDetail() {
             <h1 className="text-2xl font-bold text-gray-900">{route.route_name}</h1>
             <div className="flex items-center gap-2 mt-2">
               <span className={`badge ${getGradeBadgeClasses(route.grade)}`}>{route.grade}</span>
-              {route.status === 'inactive' && <span className="badge bg-gray-100 text-gray-500">Retired</span>}
+              {route.status === 'inactive' && <span className="badge bg-gray-100 text-gray-700">Retired</span>}
               {isLogged && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100 px-2 py-0.5 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-100 px-2 py-0.5 text-xs font-semibold">
                   <CheckCircle className="w-3 h-3" />
                   Sent{loggedGrade ? ` (${loggedGrade})` : ''}
                 </span>
@@ -65,14 +65,14 @@ export function RouteDetail() {
         {route.styles.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {route.styles.map((style) => (
-              <span key={style} className="badge bg-gray-100 text-gray-600">
+              <span key={style} className="badge bg-gray-100 text-gray-700">
                 {style}
               </span>
             ))}
           </div>
         )}
 
-        <div className="flex items-center gap-6 text-sm text-gray-500">
+        <div className="flex items-center gap-6 text-sm text-gray-600">
           <span className="flex items-center gap-1.5">
             <CheckCircle className="w-4 h-4" />
             {stats?.sendCount ?? 0} send{stats?.sendCount === 1 ? '' : 's'}
@@ -83,7 +83,7 @@ export function RouteDetail() {
         <section>
           <h2 className="text-lg font-bold text-gray-900 mb-3">Beta</h2>
           {!beta || beta.length === 0 ? (
-            <p className="text-gray-500 text-sm">No beta uploaded yet.</p>
+            <p className="text-gray-600 text-sm">No beta uploaded yet.</p>
           ) : (
             <BetaList beta={beta} />
           )}

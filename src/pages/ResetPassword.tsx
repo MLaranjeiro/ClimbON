@@ -26,7 +26,7 @@ export function ResetPassword() {
     return (
       <div className="text-center">
         <h2 className="text-xl font-bold text-gray-900 mb-2">Reset link expired</h2>
-        <p className="text-gray-500 text-sm mb-6">
+        <p className="text-gray-600 text-sm mb-6">
           This password reset link is invalid or has already been used. Request a new one to continue.
         </p>
         <Link to="/forgot-password" className="btn-primary w-full rounded-full inline-flex justify-center">
@@ -89,7 +89,7 @@ export function ResetPassword() {
     <>
       <div className="text-center mb-6">
         <h2 className="text-xl font-bold text-gray-900 mb-1">Reset your password</h2>
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-600 text-sm">
           Choose a new password{session?.user.email ? ` for ${session.user.email}` : ''}.
         </p>
       </div>
@@ -107,7 +107,7 @@ export function ResetPassword() {
             trailing={visibilityToggle}
           />
           {password.length > 0 && !passwordCheck.valid && (
-            <ul className="mt-2 text-xs text-red-600 list-disc list-inside">
+            <ul className="mt-2 text-xs text-red-900 list-disc list-inside">
               {passwordCheck.errors.map((err) => (
                 <li key={err}>{err}</li>
               ))}

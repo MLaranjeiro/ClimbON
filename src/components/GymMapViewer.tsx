@@ -96,7 +96,7 @@ export function GymMapViewer({ imageUrl, children }: GymMapViewerProps) {
         <button
           type="button"
           onClick={() => zoomBy(-0.25)}
-          className="p-1.5 rounded-full text-gray-600 hover:bg-gray-100"
+          className="p-1.5 rounded-full text-gray-700 hover:bg-gray-100"
           title="Zoom out"
         >
           <Minus className="w-4 h-4" />
@@ -107,7 +107,7 @@ export function GymMapViewer({ imageUrl, children }: GymMapViewerProps) {
         <button
           type="button"
           onClick={() => zoomBy(0.25)}
-          className="p-1.5 rounded-full text-gray-600 hover:bg-gray-100"
+          className="p-1.5 rounded-full text-gray-700 hover:bg-gray-100"
           title="Zoom in"
         >
           <Plus className="w-4 h-4" />
@@ -115,7 +115,7 @@ export function GymMapViewer({ imageUrl, children }: GymMapViewerProps) {
         <button
           type="button"
           onClick={reset}
-          className="p-1.5 rounded-full text-gray-600 hover:bg-gray-100"
+          className="p-1.5 rounded-full text-gray-700 hover:bg-gray-100"
           title="Reset view"
         >
           <RotateCcw className="w-4 h-4" />

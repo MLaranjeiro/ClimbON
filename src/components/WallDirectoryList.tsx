@@ -63,7 +63,7 @@ export function WallDirectoryList({ sections, routes, onSelectSection }: WallDir
   }
 
   if (entries.length === 0) {
-    return <p className="text-gray-500 text-sm">No walls added yet.</p>;
+    return <p className="text-gray-600 text-sm">No walls added yet.</p>;
   }
 
   return (

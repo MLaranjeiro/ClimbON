@@ -11,8 +11,8 @@ export function GymMap() {
   const { gym, gymLoading, sections, routes } = useGymMapData(gymSummary?.id);
   const { selectedGrades, filteredRoutes, filteredSections, toggleGrade, reset } = useGymMapFilter(routes, sections);
 
-  if (slugLoading || gymLoading) return <p className="text-gray-500 text-sm">Loading…</p>;
-  if (!gym) return <p className="text-gray-500 text-sm">Gym not found.</p>;
+  if (slugLoading || gymLoading) return <p className="text-gray-600 text-sm">Loading…</p>;
+  if (!gym) return <p className="text-gray-600 text-sm">Gym not found.</p>;
 
   const totalPlacedCount = routes.filter((r) => r.map_x != null && r.map_y != null).length;
   const shownPlacedCount = filteredRoutes.filter((r) => r.map_x != null && r.map_y != null).length;

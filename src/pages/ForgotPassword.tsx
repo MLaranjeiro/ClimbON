@@ -46,7 +46,7 @@ export function ForgotPassword() {
     return (
       <div className="text-center">
         <h2 className="text-xl font-bold text-gray-900 mb-2">Check your email</h2>
-        <p className="text-gray-500 text-sm">
+        <p className="text-gray-600 text-sm">
           If an account exists for {email}, a password reset link is on its way.
         </p>
       </div>

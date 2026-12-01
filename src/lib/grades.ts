@@ -13,14 +13,14 @@ export function getHighestGrade(grades: RouteGrade[]): RouteGrade | null {
 
 const GRADE_BUCKETS: { grades: RouteGrade[]; hex: string; badge: string }[] = [
   { grades: ['V0'], hex: '#ffffff', badge: 'bg-white text-gray-700 border border-gray-300' },
-  { grades: ['V1'], hex: '#eab308', badge: 'bg-yellow-100 text-yellow-800' },
-  { grades: ['V2'], hex: '#f97316', badge: 'bg-orange-100 text-orange-700' },
-  { grades: ['V3'], hex: '#16a34a', badge: 'bg-green-100 text-green-700' },
-  { grades: ['V4'], hex: '#2563eb', badge: 'bg-blue-100 text-blue-700' },
-  { grades: ['V5', 'V6'], hex: '#9333ea', badge: 'bg-purple-100 text-purple-700' },
-  { grades: ['V7'], hex: '#dc2626', badge: 'bg-red-100 text-red-700' },
+  { grades: ['V1'], hex: '#eab308', badge: 'bg-yellow-100 text-yellow-900' },
+  { grades: ['V2'], hex: '#f97316', badge: 'bg-orange-100 text-orange-900' },
+  { grades: ['V3'], hex: '#16a34a', badge: 'bg-green-100 text-green-900' },
+  { grades: ['V4'], hex: '#2563eb', badge: 'bg-blue-100 text-blue-900' },
+  { grades: ['V5', 'V6'], hex: '#9333ea', badge: 'bg-purple-100 text-purple-900' },
+  { grades: ['V7'], hex: '#dc2626', badge: 'bg-red-100 text-red-900' },
   { grades: ['V8'], hex: '#171717', badge: 'bg-gray-800 text-white' },
-  { grades: ['V9', 'V10'], hex: '#ec4899', badge: 'bg-pink-100 text-pink-700' },
+  { grades: ['V9', 'V10'], hex: '#ec4899', badge: 'bg-pink-100 text-pink-900' },
 ];
 
 export function getGradeColorHex(grade: RouteGrade): string {

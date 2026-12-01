@@ -19,8 +19,8 @@ import { Avatar } from '../components/Avatar';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { useAuth } from '../context/auth';
 import { BETA_VIDEO_BUCKET, betaVideoPathFromUrl } from '../lib/betaVideos';
-import { computeWeeklyStreak, countClimbsPerGrade, getDistinctSends, getWeekStart } from '../lib/climbStats';
-import { GRADE_SWATCH_BORDER, getGradeColorHex, getHighestGrade } from '../lib/grades';
+import { computeWeeklyStreak, countClimbsPerGrade, getDistinctSends, getWeekStart, parseLocalDate } from '../lib/climbStats';
+import { GRADE_SWATCH_BORDER, getGradeBadgeClasses, getGradeColorHex, getHighestGrade } from '../lib/grades';
 import { getErrorMessage, logError } from '../lib/errors';
 import { supabase } from '../lib/supabase';
 import type { RouteGrade, SendType } from '../types';
@@ -55,7 +55,7 @@ interface BetaRow {
 }
 
 function isThisMonth(dateStr: string) {
-  const date = new Date(dateStr);
+  const date = parseLocalDate(dateStr);
   const now = new Date();
   return date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth();
 }
@@ -63,7 +63,7 @@ function isThisMonth(dateStr: string) {
 function isWithinLastMonths(dateStr: string, months: number) {
   const cutoff = new Date();
   cutoff.setMonth(cutoff.getMonth() - months);
-  return new Date(dateStr) >= cutoff;
+  return parseLocalDate(dateStr) >= cutoff;
 }
 
 type GradePeriod = 'week' | 'month' | '3months' | 'all';
@@ -76,7 +76,7 @@ const GRADE_PERIOD_OPTIONS: { value: GradePeriod; label: string }[] = [
 ];
 
 function isThisWeek(dateStr: string) {
-  return getWeekStart(new Date(dateStr)) === getWeekStart(new Date());
+  return getWeekStart(parseLocalDate(dateStr)) === getWeekStart(new Date());
 }
 
 function startOfDay(d: Date) {
@@ -84,7 +84,7 @@ function startOfDay(d: Date) {
 }
 
 function formatRelativeDate(dateStr: string): string {
-  const date = new Date(dateStr);
+  const date = parseLocalDate(dateStr);
   const diffDays = Math.round((startOfDay(new Date()) - startOfDay(date)) / (24 * 60 * 60 * 1000));
   if (diffDays <= 0) return 'Today';
   if (diffDays === 1) return 'Yesterday';
@@ -97,18 +97,17 @@ function formatRelativeDate(dateStr: string): string {
 }
 
 function getStatValueClass(value: string | number, muted?: boolean): string {
-  if (muted) return 'text-sm font-semibold text-gray-500 truncate';
+  if (muted) return 'text-sm font-semibold text-gray-700 truncate';
   const length = String(value).length;
   if (length > 14) return 'text-lg font-extrabold tracking-tight text-gray-900 truncate';
   if (length > 10) return 'text-2xl font-extrabold tracking-tight text-gray-900 truncate';
   return 'text-3xl font-extrabold tracking-tight text-gray-900 truncate';
 }
 
+// Uses the tinted grade badge colours rather than white text on the solid tape colour,
+// which falls below WCAG contrast for most grades (e.g. 3.3:1 on V3 green).
 function getGradeSolidBadgeProps(grade: RouteGrade): { className: string; style?: CSSProperties } {
-  if (grade === 'V0') {
-    return { className: 'bg-slate-100 text-slate-700 border border-slate-200' };
-  }
-  return { className: 'text-white', style: { backgroundColor: getGradeColorHex(grade) } };
+  return { className: getGradeBadgeClasses(grade) };
 }
 
 export function Dashboard() {
@@ -254,7 +253,7 @@ export function Dashboard() {
       value: highestGrade ?? '—',
       icon: Trophy,
       tint: 'bg-amber-50 border-amber-100',
-      iconTint: 'text-amber-600',
+      iconTint: 'text-amber-900',
       chipBg: 'bg-amber-500/15',
     },
     {
@@ -262,7 +261,7 @@ export function Dashboard() {
       value: totalClimbs,
       icon: Mountain,
       tint: 'bg-blue-50 border-blue-100',
-      iconTint: 'text-blue-600',
+      iconTint: 'text-blue-900',
       chipBg: 'bg-blue-500/15',
     },
     {
@@ -271,7 +270,7 @@ export function Dashboard() {
       caption: weeklyStreak === 0 ? 'Start your streak today' : undefined,
       icon: Flame,
       tint: 'bg-orange-50 border-orange-100',
-      iconTint: 'text-orange-600',
+      iconTint: 'text-orange-900',
       chipBg: 'bg-orange-500/15',
       muted: weeklyStreak === 0,
     },
@@ -280,7 +279,7 @@ export function Dashboard() {
       value: activeGym ?? '—',
       icon: MapPin,
       tint: 'bg-teal-50 border-teal-100',
-      iconTint: 'text-teal-600',
+      iconTint: 'text-teal-900',
       chipBg: 'bg-teal-500/15',
     },
   ];
@@ -330,7 +329,7 @@ export function Dashboard() {
                 <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${chipBg}`}>
                   <Icon className={`w-4 h-4 ${iconTint}`} />
                 </div>
-                <span className="text-xs font-medium text-gray-600">{label}</span>
+                <span className="text-xs font-medium text-gray-700">{label}</span>
               </div>
               <div
                 className={getStatValueClass(value, muted)}
@@ -338,7 +337,7 @@ export function Dashboard() {
               >
                 {value}
               </div>
-              {caption && <p className="text-xs text-gray-600 mt-0.5 truncate">{caption}</p>}
+              {caption && <p className="text-xs text-gray-700 mt-0.5 truncate">{caption}</p>}
             </div>
           ))}
         </div>
@@ -353,7 +352,7 @@ export function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setGradePeriodMenuOpen((open) => !open)}
-                  className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-200 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-200 transition-colors"
                 >
                   {GRADE_PERIOD_OPTIONS.find((o) => o.value === gradePeriod)?.label}
                   <ChevronDown className="w-3.5 h-3.5" />
@@ -383,7 +382,7 @@ export function Dashboard() {
               </div>
             </div>
             {chartGrades.length === 0 ? (
-              <p className="text-gray-500 text-sm">No sends logged yet.</p>
+              <p className="text-gray-600 text-sm">No sends logged yet.</p>
             ) : (
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={climbsPerGrade} margin={{ top: 8, right: 28, left: 0, bottom: 0 }} barSize={36}>
@@ -428,14 +427,14 @@ export function Dashboard() {
               </div>
             )}
             {betasLoading ? (
-              <p className="text-gray-500 text-sm">Loading…</p>
+              <p className="text-gray-600 text-sm">Loading…</p>
             ) : !betas || betas.length === 0 ? (
               <div className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-200 py-10 text-center">
                 <div className="w-11 h-11 rounded-full bg-gray-100 flex items-center justify-center">
                   <Video className="w-5 h-5 text-gray-400" />
                 </div>
                 <p className="text-sm font-medium text-gray-700">No beta uploaded yet</p>
-                <p className="text-xs text-gray-500 max-w-xs">
+                <p className="text-xs text-gray-600 max-w-xs">
                   Share a video or write-up from any route page to help other climbers send it.
                 </p>
               </div>
@@ -444,21 +443,21 @@ export function Dashboard() {
                 {betas.map((beta) => (
                   <li key={beta.id} className="py-2 text-sm">
                     <div className="flex items-center gap-2 text-gray-900 font-medium">
-                      <MessageSquare className="w-4 h-4 text-gray-500" />
+                      <MessageSquare className="w-4 h-4 text-gray-600" />
                       <span className="min-w-0 flex-1 truncate">{beta.route?.route_name ?? 'Unknown route'}</span>
                       <button
                         type="button"
                         onClick={() => deleteBeta(beta)}
                         disabled={deletingBetaId === beta.id}
                         aria-label={`Delete beta for ${beta.route?.route_name ?? 'unknown route'}`}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-red-700 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-50"
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-red-900 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-50"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                         {deletingBetaId === beta.id ? 'Deleting…' : 'Delete'}
                       </button>
                     </div>
                     {beta.description_text && (
-                      <p className="text-gray-500 mt-1 ml-6">{beta.description_text}</p>
+                      <p className="text-gray-600 mt-1 ml-6">{beta.description_text}</p>
                     )}
                     {beta.video_url && (
                       <a
@@ -487,7 +486,7 @@ export function Dashboard() {
               </div>
               <div>
                 <p className="text-sm font-medium text-gray-700">Planned for post-capstone development</p>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-gray-600 mt-1">
                   ClimbON will continue as a personal project. Recommendations will suggest routes near your
                   current grade that you haven't climbed yet.
                 </p>
@@ -498,28 +497,28 @@ export function Dashboard() {
 
         <section className="card-light flex flex-col lg:sticky lg:top-6">
           <div>
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">This Week</h3>
+            <h3 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">This Week</h3>
             <dl className="space-y-2 mb-4">
               <div className="flex items-center justify-between text-sm">
-                <dt className="text-gray-500">Climbs</dt>
+                <dt className="text-gray-600">Climbs</dt>
                 <dd className="font-semibold text-gray-900">{climbsThisWeek}</dd>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <dt className="text-gray-500">Highest grade</dt>
+                <dt className="text-gray-600">Highest grade</dt>
                 <dd className="font-semibold text-gray-900">{highestGradeThisWeek ?? '—'}</dd>
               </div>
             </dl>
 
-            <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2 pt-3 border-t border-gray-200">
+            <h3 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2 pt-3 border-t border-gray-200">
               This Month
             </h3>
             <dl className="space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <dt className="text-gray-500">Climbs</dt>
+                <dt className="text-gray-600">Climbs</dt>
                 <dd className="font-semibold text-gray-900">{climbsThisMonth}</dd>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <dt className="text-gray-500">Highest grade</dt>
+                <dt className="text-gray-600">Highest grade</dt>
                 <dd className="font-semibold text-gray-900">{highestGradeThisMonth ?? '—'}</dd>
               </div>
             </dl>
@@ -528,9 +527,9 @@ export function Dashboard() {
           <div className="pt-6 mt-6 border-t border-gray-200">
             <h2 className="text-lg font-bold text-gray-900 mb-3">Recent activity</h2>
             {sendsLoading ? (
-              <p className="text-gray-500 text-sm">Loading…</p>
+              <p className="text-gray-600 text-sm">Loading…</p>
             ) : !sends || sends.length === 0 ? (
-              <p className="text-gray-500 text-sm">No climbs logged yet.</p>
+              <p className="text-gray-600 text-sm">No climbs logged yet.</p>
             ) : (
               <div className="space-y-2">
                 {sends.slice(0, 5).map((send) => {
@@ -541,7 +540,7 @@ export function Dashboard() {
                         <span
                           className={
                             isAttempt
-                              ? 'w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-white text-gray-500 border-2 border-dashed border-gray-300'
+                              ? 'w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 bg-white text-gray-600 border-2 border-dashed border-gray-300'
                               : `w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${getGradeSolidBadgeProps(send.route.grade).className}`
                           }
                           style={isAttempt ? undefined : getGradeSolidBadgeProps(send.route.grade).style}
@@ -549,7 +548,7 @@ export function Dashboard() {
                           {send.route.grade}
                         </span>
                       ) : (
-                        <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center shrink-0 text-xs text-gray-600">
+                        <div className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center shrink-0 text-xs text-gray-700">
                           —
                         </div>
                       )}
@@ -559,22 +558,22 @@ export function Dashboard() {
                         </p>
                         <div className="flex flex-wrap items-center gap-1.5 mt-1">
                           <span
-                            className={`badge shrink-0 ${isAttempt ? 'bg-gray-100 text-gray-500' : 'bg-emerald-50 text-emerald-700'}`}
+                            className={`badge shrink-0 ${isAttempt ? 'bg-gray-100 text-gray-700' : 'bg-emerald-50 text-emerald-900'}`}
                           >
                             {SEND_TYPE_LABELS[send.send_type]}
                             {send.attempts > 1 ? ` · ${send.attempts}${send.attempts >= 4 ? '+' : ''}x` : ''}
                           </span>
                           {send.route?.styles?.slice(0, 2).map((style) => (
-                            <span key={style} className="badge bg-gray-100 text-gray-600 shrink-0">
+                            <span key={style} className="badge bg-gray-100 text-gray-700 shrink-0">
                               {style}
                             </span>
                           ))}
                         </div>
                       </div>
                       <div className="ml-auto flex flex-col items-end gap-1 shrink-0 text-right">
-                        <span className="text-xs text-gray-500">{formatRelativeDate(send.date_completed)}</span>
+                        <span className="text-xs text-gray-600">{formatRelativeDate(send.date_completed)}</span>
                         {send.route?.gym?.gym_name && (
-                          <span className="flex items-center gap-1 text-xs text-gray-500">
+                          <span className="flex items-center gap-1 text-xs text-gray-600">
                             <MapPin className="w-3 h-3 shrink-0" />
                             {send.route.gym.gym_name}
                           </span>
@@ -618,7 +617,7 @@ export function Dashboard() {
                 <Target className="w-5 h-5 text-brand-600" />
               </div>
               <p className="text-sm font-medium text-gray-700">Goal tracking is coming soon</p>
-              <p className="text-xs text-gray-500 mt-1">
+              <p className="text-xs text-gray-600 mt-1">
                 Set monthly grade targets and watch your progress bar fill in as you send.
               </p>
             </div>

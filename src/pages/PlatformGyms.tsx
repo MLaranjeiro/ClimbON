@@ -38,7 +38,7 @@ export function PlatformGyms() {
     <div className="max-w-[1400px] mx-auto space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Manage Gyms</h1>
-        <p className="text-gray-500 mt-1">
+        <p className="text-gray-600 mt-1">
           Edit any gym's profile directly. Individual gym admins don't have their own editing tab for this.
         </p>
       </div>
@@ -56,9 +56,9 @@ export function PlatformGyms() {
           </div>
 
           {isLoading ? (
-            <p className="text-gray-500 text-sm">Loading…</p>
+            <p className="text-gray-600 text-sm">Loading…</p>
           ) : matches.length === 0 ? (
-            <p className="text-gray-500 text-sm">No gyms found.</p>
+            <p className="text-gray-600 text-sm">No gyms found.</p>
           ) : (
             <ul className="space-y-1 max-h-[70vh] overflow-y-auto">
               {matches.map((gym) => (
@@ -84,7 +84,7 @@ export function PlatformGyms() {
             </ul>
           )}
 
-          <p className="flex items-start gap-1.5 text-xs text-gray-500">
+          <p className="flex items-start gap-1.5 text-xs text-gray-600">
             <Plus className="w-3.5 h-3.5 shrink-0 mt-0.5" />
             New gyms are added directly in Supabase, then show up here to edit.
           </p>
@@ -94,7 +94,7 @@ export function PlatformGyms() {
           {effectiveGymId != null ? (
             <GymProfileEditor key={effectiveGymId} gymId={effectiveGymId} />
           ) : (
-            <p className="text-gray-500 text-sm">Select a gym to edit its profile.</p>
+            <p className="text-gray-600 text-sm">Select a gym to edit its profile.</p>
           )}
         </div>
       </div>

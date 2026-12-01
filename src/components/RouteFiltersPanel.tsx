@@ -33,7 +33,7 @@ export function RouteFiltersPanel({
       aria-label="Route filters"
       className="absolute right-0 mt-2 w-72 max-w-[calc(100vw-2rem)] rounded-xl border border-gray-200 bg-white shadow-lg z-20 p-4"
     >
-      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Grades</p>
+      <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">Grades</p>
       <div className="flex flex-wrap gap-2">
         {GRADE_ORDER.map((grade) => {
           const active = selectedGrades.includes(grade);
@@ -43,7 +43,7 @@ export function RouteFiltersPanel({
               type="button"
               onClick={() => onToggleGrade(grade)}
               aria-pressed={active}
-              className={`badge cursor-pointer ${active ? getGradeBadgeClasses(grade) : 'bg-gray-100 text-gray-600'}`}
+              className={`badge cursor-pointer ${active ? getGradeBadgeClasses(grade) : 'bg-gray-100 text-gray-700'}`}
             >
               {grade}
             </button>
@@ -53,7 +53,7 @@ export function RouteFiltersPanel({
 
       {wallOptions.length > 0 && (
         <div className="mt-4">
-          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Jump to wall</p>
+          <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-2">Jump to wall</p>
           <div className="space-y-1 max-h-56 overflow-y-auto">
             {wallOptions.map((wall) => {
               const active = selectedSectionIds.includes(wall.id);
@@ -68,7 +68,7 @@ export function RouteFiltersPanel({
                   }`}
                 >
                   <span className="font-medium truncate">{wall.name}</span>
-                  <span className="text-xs text-gray-500 shrink-0">
+                  <span className="text-xs text-gray-600 shrink-0">
                     {wall.count} climb{wall.count === 1 ? '' : 's'}
                   </span>
                 </button>
@@ -79,10 +79,10 @@ export function RouteFiltersPanel({
       )}
 
       <div className="flex items-center justify-between mt-4 pt-3 border-t border-gray-100">
-        <button type="button" onClick={onReset} className="text-sm font-medium text-gray-500 hover:text-red-600">
+        <button type="button" onClick={onReset} className="text-sm font-medium text-gray-600 hover:text-red-900">
           Reset
         </button>
-        <span className="text-xs text-gray-500" aria-live="polite">
+        <span className="text-xs text-gray-600" aria-live="polite">
           {matchCount} climb{matchCount === 1 ? '' : 's'} match
         </span>
       </div>

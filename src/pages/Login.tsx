@@ -78,7 +78,7 @@ export function Login() {
         {notice && !error && (
           <div
             role="status"
-            className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-800"
+            className="flex items-start gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm text-green-900"
           >
             <CheckCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
             <span>{notice}</span>
@@ -131,7 +131,7 @@ export function Login() {
         </button>
       </form>
 
-      <div className="flex items-center gap-3 mt-8 text-xs font-medium text-gray-500">
+      <div className="flex items-center gap-3 mt-8 text-xs font-medium text-gray-600">
         <div className="h-px flex-1 bg-gray-200" />
         <span>OR</span>
         <div className="h-px flex-1 bg-gray-200" />

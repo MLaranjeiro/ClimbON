@@ -240,7 +240,7 @@ export function AccountSettings() {
               <h1 className="text-2xl font-bold text-gray-900 pb-4 mb-2 border-b border-gray-200">My Profile</h1>
 
               <div className="grid grid-cols-[110px_1fr] sm:grid-cols-[140px_1fr] gap-x-6 sm:gap-x-8 py-6 border-b border-gray-200 items-start">
-                <div className="text-sm text-gray-500 sm:text-right pt-2">Current Photo</div>
+                <div className="text-sm text-gray-600 sm:text-right pt-2">Current Photo</div>
                 <div>
                   <div className="relative w-24 h-24">
                     <div className="w-24 h-24 rounded-full overflow-hidden bg-brand-100 flex items-center justify-center">
@@ -290,7 +290,7 @@ export function AccountSettings() {
                   editingField === 'username' ? 'items-start' : 'items-center'
                 }`}
               >
-                <div className="text-sm text-gray-500 sm:text-right">Name</div>
+                <div className="text-sm text-gray-600 sm:text-right">Name</div>
                 <div>
                   {editingField === 'username' ? (
                     <form onSubmit={saveField} className="flex flex-wrap items-center gap-3 max-w-sm">
@@ -305,7 +305,7 @@ export function AccountSettings() {
                       <button type="submit" className="text-brand-600 text-sm font-semibold" disabled={savingField}>
                         {savingField ? 'Saving…' : 'Save'}
                       </button>
-                      <button type="button" onClick={cancelEditField} className="text-gray-500 text-sm">
+                      <button type="button" onClick={cancelEditField} className="text-gray-600 text-sm">
                         Cancel
                       </button>
                       {fieldError && (
@@ -330,7 +330,7 @@ export function AccountSettings() {
                   editingField === 'profile_bio' ? 'items-start' : 'items-center'
                 }`}
               >
-                <div className="text-sm text-gray-500 sm:text-right">Profile Bio</div>
+                <div className="text-sm text-gray-600 sm:text-right">Profile Bio</div>
                 <div>
                   {editingField === 'profile_bio' ? (
                     <form onSubmit={saveField} className="max-w-sm space-y-2">
@@ -345,7 +345,7 @@ export function AccountSettings() {
                         <button type="submit" className="text-brand-600 text-sm font-semibold" disabled={savingField}>
                           {savingField ? 'Saving…' : 'Save'}
                         </button>
-                        <button type="button" onClick={cancelEditField} className="text-gray-500 text-sm">
+                        <button type="button" onClick={cancelEditField} className="text-gray-600 text-sm">
                           Cancel
                         </button>
                       </div>
@@ -371,15 +371,15 @@ export function AccountSettings() {
               <h1 className="text-2xl font-bold text-gray-900 pb-4 mb-2 border-b border-gray-200">My Account</h1>
 
               <div className="grid grid-cols-[110px_1fr] sm:grid-cols-[140px_1fr] gap-x-6 sm:gap-x-8 py-5 border-b border-gray-200 items-center">
-                <div className="text-sm text-gray-500 sm:text-right">Email</div>
+                <div className="text-sm text-gray-600 sm:text-right">Email</div>
                 <div className="text-gray-900">{user?.email}</div>
               </div>
 
               <div className="grid grid-cols-[110px_1fr] sm:grid-cols-[140px_1fr] gap-x-6 sm:gap-x-8 py-5 border-b border-gray-200 items-center">
-                <div className="text-sm text-gray-500 sm:text-right">Gym roles</div>
+                <div className="text-sm text-gray-600 sm:text-right">Gym roles</div>
                 <div>
                   {gymMemberships.length === 0 ? (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-600">
                       No gym roles yet — a gym admin can add you as a route setter.
                     </p>
                   ) : (
@@ -396,14 +396,14 @@ export function AccountSettings() {
 
               {profile?.is_platform_admin && (
                 <div className="grid grid-cols-[110px_1fr] sm:grid-cols-[140px_1fr] gap-x-6 sm:gap-x-8 py-5 border-b border-gray-200 items-center">
-                  <div className="text-sm text-gray-500 sm:text-right">Platform</div>
-                  <span className="badge bg-violet-100 text-violet-700">Platform admin</span>
+                  <div className="text-sm text-gray-600 sm:text-right">Platform</div>
+                  <span className="badge bg-violet-100 text-violet-900">Platform admin</span>
                 </div>
               )}
 
               {memberSince && (
                 <div className="grid grid-cols-[110px_1fr] sm:grid-cols-[140px_1fr] gap-x-6 sm:gap-x-8 py-5 border-b border-gray-200 items-center">
-                  <div className="text-sm text-gray-500 sm:text-right">Member since</div>
+                  <div className="text-sm text-gray-600 sm:text-right">Member since</div>
                   <div className="text-gray-900">{memberSince}</div>
                 </div>
               )}
@@ -413,7 +413,7 @@ export function AccountSettings() {
                   showPasswordForm ? 'items-start' : 'items-center'
                 }`}
               >
-                <div className="text-sm text-gray-500 sm:text-right">Password</div>
+                <div className="text-sm text-gray-600 sm:text-right">Password</div>
                 <div>
                   {showPasswordForm ? (
                     <form onSubmit={handleChangePassword} className="max-w-sm space-y-4">
@@ -463,7 +463,7 @@ export function AccountSettings() {
                           </button>
                         </div>
                         {newPassword.length > 0 && !passwordCheck?.valid && (
-                          <ul className="mt-2 text-xs text-red-600 list-disc list-inside">
+                          <ul className="mt-2 text-xs text-red-900 list-disc list-inside">
                             {passwordCheck?.errors.map((err) => <li key={err}>{err}</li>)}
                           </ul>
                         )}
@@ -491,7 +491,7 @@ export function AccountSettings() {
                           </button>
                         </div>
                         {confirmPassword.length > 0 && confirmPassword !== newPassword && (
-                          <p className="mt-2 text-xs text-red-600">Passwords do not match</p>
+                          <p className="mt-2 text-xs text-red-900">Passwords do not match</p>
                         )}
                       </div>
 
@@ -506,7 +506,7 @@ export function AccountSettings() {
                           {changingPassword && <Loader2 className="w-4 h-4 animate-spin" />}
                           {changingPassword ? 'Updating…' : 'Update password'}
                         </button>
-                        <button type="button" onClick={handleCancelPassword} className="text-gray-500 text-sm">
+                        <button type="button" onClick={handleCancelPassword} className="text-gray-600 text-sm">
                           Cancel
                         </button>
                       </div>
@@ -522,7 +522,7 @@ export function AccountSettings() {
                         <Pencil className="w-3.5 h-3.5 text-gray-400 opacity-0 group-hover:opacity-100" />
                       </button>
                       {passwordSuccess && (
-                        <p className="text-sm text-green-700 mt-2">Password updated.</p>
+                        <p className="text-sm text-green-900 mt-2">Password updated.</p>
                       )}
                     </>
                   )}

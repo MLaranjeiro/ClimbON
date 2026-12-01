@@ -18,7 +18,7 @@ export function GradeBreakdownModal({ gradeMix, totalClimbs, onClose }: GradeBre
 
   return (
     <ModalShell title="Grade breakdown" onClose={onClose}>
-      <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">
+      <p className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-4">
         {totalClimbs} climb{totalClimbs === 1 ? '' : 's'}
       </p>
       <div className="space-y-3">
@@ -36,7 +36,7 @@ export function GradeBreakdownModal({ gradeMix, totalClimbs, onClose }: GradeBre
               />
             </div>
             <span className="w-6 text-sm font-semibold text-gray-900 text-right shrink-0">{row.count}</span>
-            <span className="w-10 text-xs text-gray-500 text-right shrink-0">
+            <span className="w-10 text-xs text-gray-600 text-right shrink-0">
               {totalClimbs === 0 ? 0 : Math.round((row.count / totalClimbs) * 100)}%
             </span>
           </div>

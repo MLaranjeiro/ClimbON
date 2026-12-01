@@ -39,7 +39,7 @@ export function ModalShell({ title, onClose, children, maxWidthClass = 'max-w-2x
             <button
               type="button"
               onClick={onClose}
-              className="ml-auto p-1.5 rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+              className="ml-auto p-1.5 rounded-full text-gray-700 hover:bg-gray-100 hover:text-gray-700"
               aria-label="Close"
             >
               <X className="w-4 h-4" aria-hidden="true" />

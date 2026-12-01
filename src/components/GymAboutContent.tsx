@@ -13,8 +13,8 @@ export function GymAboutContent({ gymId }: { gymId: number }) {
     },
   });
 
-  if (isLoading) return <p className="text-gray-500 text-sm">Loading…</p>;
-  if (!gym) return <p className="text-gray-500 text-sm">Gym not found.</p>;
+  if (isLoading) return <p className="text-gray-600 text-sm">Loading…</p>;
+  if (!gym) return <p className="text-gray-600 text-sm">Gym not found.</p>;
 
   const directionsUrl = gym.location_address
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(gym.location_address)}`
@@ -24,7 +24,7 @@ export function GymAboutContent({ gymId }: { gymId: number }) {
     <div className="space-y-6">
       {gym.location_address && (
         <section>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Location</h2>
+          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">Location</h2>
           <div className="card-light flex items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-gray-900">
               <MapPin className="w-4 h-4 text-gray-400 shrink-0" />
@@ -46,7 +46,7 @@ export function GymAboutContent({ gymId }: { gymId: number }) {
 
       {(gym.website || gym.phone) && (
         <section>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Contact</h2>
+          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">Contact</h2>
           <div className="space-y-2">
             {gym.website && (
               <a
@@ -71,7 +71,7 @@ export function GymAboutContent({ gymId }: { gymId: number }) {
 
       {gym.amenities.length > 0 && (
         <section>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Amenities</h2>
+          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">Amenities</h2>
           <div className="flex flex-wrap gap-2">
             {gym.amenities.map((amenity) => (
               <span key={amenity} className="badge bg-gray-100 text-gray-700">
@@ -84,7 +84,7 @@ export function GymAboutContent({ gymId }: { gymId: number }) {
 
       {gym.instagram_url && (
         <section>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Social</h2>
+          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">Social</h2>
           <a
             href={gym.instagram_url}
             target="_blank"
@@ -99,7 +99,7 @@ export function GymAboutContent({ gymId }: { gymId: number }) {
 
       {gym.waiver_text && (
         <section>
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Waiver</h2>
+          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide mb-2">Waiver</h2>
           <a
             href={gym.waiver_text}
             target="_blank"

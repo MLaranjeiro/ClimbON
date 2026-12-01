@@ -6,8 +6,8 @@ export function GymAbout() {
   const { gymSlug } = useParams();
   const { data: gym, isLoading } = useGymBySlug(gymSlug);
 
-  if (isLoading) return <p className="text-gray-500 text-sm">Loading…</p>;
-  if (!gym) return <p className="text-gray-500 text-sm">Gym not found.</p>;
+  if (isLoading) return <p className="text-gray-600 text-sm">Loading…</p>;
+  if (!gym) return <p className="text-gray-600 text-sm">Gym not found.</p>;
 
   return (
     <div className="max-w-[1400px] mx-auto">

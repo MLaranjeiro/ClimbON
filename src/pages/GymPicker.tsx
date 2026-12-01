@@ -59,7 +59,7 @@ export function GymPicker() {
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-gray-200">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Routes</h1>
-          <p className="text-gray-500 mt-1">Choose a gym to start tracking your climbs!</p>
+          <p className="text-gray-600 mt-1">Choose a gym to start tracking your climbs!</p>
         </div>
 
         <div className="relative w-full sm:w-80 shrink-0">
@@ -76,11 +76,11 @@ export function GymPicker() {
       </div>
 
       {isLoading ? (
-        <p className="text-gray-500 text-sm">Loading…</p>
+        <p className="text-gray-600 text-sm">Loading…</p>
       ) : !gyms || gyms.length === 0 ? (
-        <p className="text-gray-500 text-sm">No gyms yet.</p>
+        <p className="text-gray-600 text-sm">No gyms yet.</p>
       ) : matches.length === 0 ? (
-        <p className="text-gray-500 text-sm">No gyms match "{query}".</p>
+        <p className="text-gray-600 text-sm">No gyms match "{query}".</p>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
           {matches.map((gym) => (

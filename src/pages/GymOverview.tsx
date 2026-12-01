@@ -201,11 +201,11 @@ export function GymOverview() {
   }
 
   if (gymLoading) {
-    return <p className="text-gray-500 text-sm">Loading…</p>;
+    return <p className="text-gray-600 text-sm">Loading…</p>;
   }
 
   if (!gym) {
-    return <p className="text-gray-500 text-sm">Gym not found.</p>;
+    return <p className="text-gray-600 text-sm">Gym not found.</p>;
   }
 
   return (
@@ -221,7 +221,7 @@ export function GymOverview() {
           </div>
           <div className="min-w-0">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">{gym.gym_name}</h1>
-            {gym.location_address && <p className="text-gray-500 mt-0.5 text-sm">{gym.location_address}</p>}
+            {gym.location_address && <p className="text-gray-600 mt-0.5 text-sm">{gym.location_address}</p>}
           </div>
         </div>
 
@@ -230,15 +230,15 @@ export function GymOverview() {
         <div className="flex items-center gap-10 flex-1 justify-start flex-wrap">
           <div>
             <p className="text-xl font-bold text-gray-900">{wallsCount}</p>
-            <p className="text-[11px] text-gray-500 uppercase tracking-wide">Walls</p>
+            <p className="text-[11px] text-gray-600 uppercase tracking-wide">Walls</p>
           </div>
           <div>
             <p className="text-xl font-bold text-gray-900">{climbsCount}</p>
-            <p className="text-[11px] text-gray-500 uppercase tracking-wide">Climbs</p>
+            <p className="text-[11px] text-gray-600 uppercase tracking-wide">Climbs</p>
           </div>
           <div>
             <p className="text-xl font-bold text-gray-900">{setThisWeek}</p>
-            <p className="text-[11px] text-gray-500 uppercase tracking-wide">Set this week</p>
+            <p className="text-[11px] text-gray-600 uppercase tracking-wide">Set this week</p>
           </div>
         </div>
 
@@ -261,7 +261,7 @@ export function GymOverview() {
                   </BarChart>
                 </ResponsiveContainer>
               </div>
-              <p className="text-[10px] text-gray-500 uppercase tracking-wide text-center mt-1">
+              <p className="text-[10px] text-gray-600 uppercase tracking-wide text-center mt-1">
                 Grade mix · {gradeMix[0].grade}–{gradeMix[gradeMix.length - 1].grade}
               </p>
             </button>
@@ -327,7 +327,7 @@ export function GymOverview() {
 
         {freshSections.length > 0 && (
           <div className="flex items-center gap-1.5 flex-wrap ml-auto">
-            <span className="flex items-center gap-1 text-xs font-semibold text-green-700 uppercase tracking-wide shrink-0">
+            <span className="flex items-center gap-1 text-xs font-semibold text-green-900 uppercase tracking-wide shrink-0">
               <Sparkles className="w-3.5 h-3.5" />
               Fresh sets
             </span>
@@ -336,7 +336,7 @@ export function GymOverview() {
                 key={section.id}
                 type="button"
                 onClick={() => openSection(section.id)}
-                className="badge bg-green-50 text-green-700 hover:bg-green-100 transition-colors"
+                className="badge bg-green-50 text-green-900 hover:bg-green-100 transition-colors"
               >
                 {section.section_name} · {daysAgo(latestCreatedAt)}d
               </button>
@@ -347,7 +347,7 @@ export function GymOverview() {
 
       <section>
         <div className="flex items-center justify-between gap-3 mb-3">
-          <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide">
+          <h2 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">
             {view === 'walls' ? 'Wall directory' : 'All climbs'}
           </h2>
           <div className="flex rounded-lg border border-gray-200 bg-white p-0.5" role="group" aria-label="Layout">
@@ -373,10 +373,10 @@ export function GymOverview() {
           </div>
         </div>
         {routesLoading ? (
-          <p className="text-gray-500 text-sm">Loading…</p>
+          <p className="text-gray-600 text-sm">Loading…</p>
         ) : view === 'list' ? (
           matchingRoutes.length === 0 ? (
-            <p className="text-gray-500 text-sm">
+            <p className="text-gray-600 text-sm">
               {q
                 ? `No climbs match "${query}".`
                 : activeFilterCount > 0
@@ -387,7 +387,7 @@ export function GymOverview() {
             <RouteListView routes={matchingRoutes} sections={sectionList} onSelectRoute={openFromList} />
           )
         ) : filteredSections.length === 0 && !includeUnsectioned ? (
-          <p className="text-gray-500 text-sm">
+          <p className="text-gray-600 text-sm">
             {q
               ? `No climbs or walls match "${query}".`
               : activeFilterCount > 0

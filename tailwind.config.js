@@ -4,14 +4,16 @@ export default {
   theme: {
     extend: {
       colors: {
+        // 600 and up are one step darker than Tailwind's blue so that white text on
+        // brand buttons and brand-coloured links on white meet WCAG 1.4.6 AAA (7:1).
         brand: {
           50: '#eff6ff',
           100: '#dbeafe',
           500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
+          600: '#1e40af',
+          700: '#1e3a8a',
+          800: '#172554',
+          900: '#172554',
         },
         surface: {
           900: '#0f1117',

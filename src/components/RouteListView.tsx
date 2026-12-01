@@ -75,7 +75,7 @@ export function RouteListView({ routes, sections, onSelectRoute }: RouteListView
           )}
           {sortDirection === 'asc' ? 'Low to high' : 'High to low'}
         </button>
-        {sortingByStats && <span className="text-xs text-gray-500">Loading stats…</span>}
+        {sortingByStats && <span className="text-xs text-gray-600">Loading stats…</span>}
       </div>
 
       <ul className="space-y-2" aria-label="Climbs">
@@ -90,7 +90,7 @@ export function RouteListView({ routes, sections, onSelectRoute }: RouteListView
                 <span className={`badge ${getGradeBadgeClasses(route.grade)}`}>{route.grade}</span>
                 <div className="min-w-0">
                   <p className="font-medium text-gray-900 truncate">{route.route_name}</p>
-                  <p className="text-xs text-gray-500 truncate">
+                  <p className="text-xs text-gray-600 truncate">
                     {route.section_id != null ? (sectionNames.get(route.section_id) ?? 'Wall') : 'Unsectioned'}
                   </p>
                 </div>
