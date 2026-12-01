@@ -5,6 +5,7 @@ import {
   Flame,
   MapPin,
   Mountain,
+  Play,
   Plus,
   Sparkles,
   Target,
@@ -441,32 +442,33 @@ export function Dashboard() {
                 </p>
               </div>
             ) : (
-              <ul className="grid gap-4 sm:grid-cols-2" aria-label="Uploaded beta videos">
+              <ul className="divide-y divide-gray-200" aria-label="Uploaded beta videos">
                 {betas.map((beta) => {
                   const routeName = beta.route?.route_name ?? 'Unknown route';
                   return (
-                    <li key={beta.id} className="text-sm">
-                      <div className="flex items-center gap-2 mb-2 text-gray-900 font-medium">
-                        <Video className="w-4 h-4 text-gray-600" aria-hidden="true" />
-                        <span className="min-w-0 flex-1 truncate">{routeName}</span>
-                        <button
-                          type="button"
-                          onClick={() => setBetaToDelete(beta)}
-                          disabled={deletingBetaId === beta.id}
-                          aria-label={`Delete beta video for ${routeName}`}
-                          className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-red-900 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-50"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          {deletingBetaId === beta.id ? 'Deleting…' : 'Delete'}
-                        </button>
-                      </div>
-                      <video
-                        src={beta.video_url ?? undefined}
-                        controls
-                        preload="metadata"
-                        aria-label={`Beta video for ${routeName}`}
-                        className="w-full aspect-video rounded-lg bg-black"
-                      />
+                    <li key={beta.id} className="flex items-center gap-2 py-2 text-sm">
+                      <Video className="w-4 h-4 shrink-0 text-gray-600" aria-hidden="true" />
+                      <span className="min-w-0 flex-1 truncate font-medium text-gray-900">{routeName}</span>
+                      <a
+                        href={beta.video_url ?? undefined}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Show video for ${routeName}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-brand-600 hover:bg-brand-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                      >
+                        <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                        Show video
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setBetaToDelete(beta)}
+                        disabled={deletingBetaId === beta.id}
+                        aria-label={`Delete beta video for ${routeName}`}
+                        className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-red-900 hover:bg-red-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500 disabled:opacity-50"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                        {deletingBetaId === beta.id ? 'Deleting…' : 'Delete'}
+                      </button>
                     </li>
                   );
                 })}

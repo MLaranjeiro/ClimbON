@@ -172,7 +172,7 @@ test('Milestone 3: log a send with a rating and beta video, see the stats update
   await test.step('TC-05 / F2.2: Total Sends on the profile went up by 1', async () => {
     expect(await readTotalSends(page)).toBe(totalBefore + 1);
     // Listed under Uploaded beta (F2.2.4), which shows the climber's beta videos
-    await expect(page.getByLabel(`Beta video for ${route.name}`, { exact: true })).toHaveAttribute('src', /\/beta-videos\//);
+    await expect(page.getByRole('link', { name: `Show video for ${route.name}` })).toHaveAttribute('href', /\/beta-videos\//);
   });
 
   await test.step('climber deletes the beta, and its video is removed from storage', async () => {
@@ -187,7 +187,7 @@ test('Milestone 3: log a send with a rating and beta video, see the stats update
     const confirm = page.getByRole('dialog', { name: 'Delete beta video?' });
     await expect(confirm).toContainText(route.name);
     await confirm.getByRole('button', { name: 'Delete video' }).click();
-    await expect(page.getByLabel(`Beta video for ${route.name}`, { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: `Show video for ${route.name}` })).toHaveCount(0);
 
     const { data: remaining } = await api<unknown[]>(climber, `/rest/v1/beta?route_id=eq.${route.id}&select=id`);
     expect(remaining).toHaveLength(0);
